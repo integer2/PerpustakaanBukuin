@@ -76,7 +76,7 @@ public class forgotPasswordView extends javax.swing.JFrame {
 
         jLabel6.setFont(new java.awt.Font("Segoe UI", 0, 24)); // NOI18N
         jLabel6.setForeground(new java.awt.Color(105, 0, 255));
-        jLabel6.setText("Welcome Back,");
+        jLabel6.setText("Forgot Password");
 
         javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
         jPanel2.setLayout(jPanel2Layout);
