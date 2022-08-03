@@ -5,6 +5,7 @@
  */
 package perpustakaanbukuin.apps.database;
 
+import com.mysql.jdbc.jdbc2.optional.MysqlDataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
 
@@ -30,5 +31,8 @@ public class BukuinDB {
         connection = (Connection) dataSource.getConnection();
 }
     return connection;
+}
+
+   
 }
 
