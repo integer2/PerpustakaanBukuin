@@ -27,20 +27,112 @@ public class MainView extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        MasterPanel = new javax.swing.JPanel();
+        judulPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        menuPanel = new javax.swing.JPanel();
+        btnLogin = new javax.swing.JButton();
+        btnDaftar = new javax.swing.JButton();
+        btnLupa = new javax.swing.JButton();
+        btnKeluar = new javax.swing.JButton();
+        mainPanel = new javax.swing.JPanel();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setTitle("PERPUSTAKAAN BUKUIN");
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        MasterPanel.setBackground(new java.awt.Color(0, 204, 255));
+        MasterPanel.setForeground(new java.awt.Color(240, 240, 240));
+        MasterPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        judulPanel.setBackground(new java.awt.Color(0, 204, 255));
+        judulPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, java.awt.Color.white, java.awt.Color.white, java.awt.Color.white, java.awt.Color.white));
+        judulPanel.setPreferredSize(new java.awt.Dimension(1160, 80));
+        judulPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/icons8-library-64.png"))); // NOI18N
+        judulPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(150, 0, 80, 70));
+
+        jLabel2.setFont(new java.awt.Font("Perpetua Titling MT", 1, 48)); // NOI18N
+        jLabel2.setText("PERPUSTAKAAN BUKUIN");
+        judulPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(250, 10, 660, -1));
+
+        MasterPanel.add(judulPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, -1, -1));
+
+        menuPanel.setBackground(new java.awt.Color(0, 204, 255));
+        menuPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, java.awt.Color.white, java.awt.Color.white, java.awt.Color.white, java.awt.Color.white));
+        menuPanel.setPreferredSize(new java.awt.Dimension(250, 680));
+
+        btnLogin.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        btnLogin.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/icons8-login-50.png"))); // NOI18N
+        btnLogin.setText("LOGIN");
+
+        btnDaftar.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        btnDaftar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/icons8-register-64.png"))); // NOI18N
+        btnDaftar.setText("REGISTER");
+
+        btnLupa.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        btnLupa.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/icons8-forgot-password-50.png"))); // NOI18N
+        btnLupa.setText("LUPA USERNAME");
+
+        btnKeluar.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        btnKeluar.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/icons8-logout-50.png"))); // NOI18N
+        btnKeluar.setText("LOG OUT");
+
+        javax.swing.GroupLayout menuPanelLayout = new javax.swing.GroupLayout(menuPanel);
+        menuPanel.setLayout(menuPanelLayout);
+        menuPanelLayout.setHorizontalGroup(
+            menuPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(menuPanelLayout.createSequentialGroup()
+                .addContainerGap()
+                .addGroup(menuPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                    .addComponent(btnKeluar, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)
+                    .addGroup(menuPanelLayout.createSequentialGroup()
+                        .addGroup(menuPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnDaftar, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE)
+                            .addComponent(btnLupa, javax.swing.GroupLayout.PREFERRED_SIZE, 216, javax.swing.GroupLayout.PREFERRED_SIZE))
+                        .addGap(0, 0, Short.MAX_VALUE)))
+                .addContainerGap())
         );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
+        menuPanelLayout.setVerticalGroup(
+            menuPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(menuPanelLayout.createSequentialGroup()
+                .addGap(78, 78, 78)
+                .addComponent(btnLogin, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(62, 62, 62)
+                .addComponent(btnDaftar)
+                .addGap(56, 56, 56)
+                .addComponent(btnLupa, javax.swing.GroupLayout.PREFERRED_SIZE, 70, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(66, 66, 66)
+                .addComponent(btnKeluar)
+                .addContainerGap(142, Short.MAX_VALUE))
         );
+
+        MasterPanel.add(menuPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 110, -1, -1));
+
+        mainPanel.setBackground(new java.awt.Color(0, 204, 255));
+        mainPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, java.awt.Color.white, java.awt.Color.white, java.awt.Color.white, java.awt.Color.white));
+        mainPanel.setPreferredSize(new java.awt.Dimension(900, 680));
+
+        javax.swing.GroupLayout mainPanelLayout = new javax.swing.GroupLayout(mainPanel);
+        mainPanel.setLayout(mainPanelLayout);
+        mainPanelLayout.setHorizontalGroup(
+            mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 896, Short.MAX_VALUE)
+        );
+        mainPanelLayout.setVerticalGroup(
+            mainPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGap(0, 676, Short.MAX_VALUE)
+        );
+
+        MasterPanel.add(mainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(280, 110, -1, -1));
+
+        getContentPane().add(MasterPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1200, 800));
 
         pack();
+        setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
 
     /**
@@ -79,5 +171,15 @@ public class MainView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel MasterPanel;
+    private javax.swing.JButton btnDaftar;
+    private javax.swing.JButton btnKeluar;
+    private javax.swing.JButton btnLogin;
+    private javax.swing.JButton btnLupa;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JPanel judulPanel;
+    private javax.swing.JPanel mainPanel;
+    private javax.swing.JPanel menuPanel;
     // End of variables declaration//GEN-END:variables
 }
