@@ -27,18 +27,72 @@ public class AkunView extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        AkunPanel = new javax.swing.JPanel();
+        AkunMainPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        AkunMenuPanel = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        txtPasswrd = new javax.swing.JTextField();
+        jLabel4 = new javax.swing.JLabel();
+        jLabel5 = new javax.swing.JLabel();
+        jLabel6 = new javax.swing.JLabel();
+        txtNama = new javax.swing.JTextField();
+        txtEmail = new javax.swing.JTextField();
+        btnSimpan = new javax.swing.JButton();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(830, 630));
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        AkunPanel.setBackground(new java.awt.Color(255, 255, 255));
+        AkunPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        AkunMainPanel.setBackground(new java.awt.Color(255, 255, 255));
+        AkunMainPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255)));
+        AkunMainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 102, 255));
+        jLabel1.setText("PENGATURAN AKUN");
+        AkunMainPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 260, 70));
+
+        AkunPanel.add(AkunMainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 750, 90));
+
+        AkunMenuPanel.setBackground(new java.awt.Color(255, 255, 255));
+        AkunMenuPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel2.setText("DATA AKUN");
+        AkunMenuPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 190, 120, 50));
+
+        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel3.setText("Password");
+        AkunMenuPanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 250, 100, -1));
+        AkunMenuPanel.add(txtPasswrd, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 290, 340, 50));
+
+        jLabel4.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        jLabel4.setText("DATA DIRI");
+        AkunMenuPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 50));
+
+        jLabel5.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel5.setText("Nama");
+        AkunMenuPanel.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 100, -1));
+
+        jLabel6.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel6.setText("Email");
+        AkunMenuPanel.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 100, -1));
+        AkunMenuPanel.add(txtNama, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 340, 50));
+        AkunMenuPanel.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 290, 340, 50));
+
+        AkunPanel.add(AkunMenuPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, 750, 420));
+
+        btnSimpan.setBackground(new java.awt.Color(255, 190, 100));
+        btnSimpan.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
+        btnSimpan.setText("SIMPAN");
+        AkunPanel.add(btnSimpan, new org.netbeans.lib.awtextra.AbsoluteConstraints(623, 569, 160, 40));
+
+        getContentPane().add(AkunPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 830, 630));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -79,5 +133,18 @@ public class AkunView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel AkunMainPanel;
+    private javax.swing.JPanel AkunMenuPanel;
+    private javax.swing.JPanel AkunPanel;
+    private javax.swing.JButton btnSimpan;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JLabel jLabel6;
+    private javax.swing.JTextField txtEmail;
+    private javax.swing.JTextField txtNama;
+    private javax.swing.JTextField txtPasswrd;
     // End of variables declaration//GEN-END:variables
 }
