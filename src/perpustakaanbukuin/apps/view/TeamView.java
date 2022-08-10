@@ -27,18 +27,33 @@ public class TeamView extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        TeamPanel = new javax.swing.JPanel();
+        TeamMainPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        FotoPanel = new javax.swing.JPanel();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(830, 630));
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        TeamPanel.setBackground(new java.awt.Color(255, 255, 255));
+        TeamPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        TeamMainPanel.setBackground(new java.awt.Color(255, 255, 255));
+        TeamMainPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255)));
+        TeamMainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 102, 255));
+        jLabel1.setText("TEAM SET UP");
+        TeamMainPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 230, 70));
+
+        TeamPanel.add(TeamMainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 750, 90));
+
+        FotoPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        TeamPanel.add(FotoPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 150, 750, 410));
+
+        getContentPane().add(TeamPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 830, 630));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -79,5 +94,9 @@ public class TeamView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel FotoPanel;
+    private javax.swing.JPanel TeamMainPanel;
+    private javax.swing.JPanel TeamPanel;
+    private javax.swing.JLabel jLabel1;
     // End of variables declaration//GEN-END:variables
 }
