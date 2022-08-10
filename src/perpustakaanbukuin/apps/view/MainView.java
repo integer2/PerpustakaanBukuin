@@ -30,13 +30,21 @@ public class MainView extends javax.swing.JFrame {
         masterPanel = new javax.swing.JPanel();
         menuPanel = new javax.swing.JPanel();
         jLabel2 = new javax.swing.JLabel();
+        jLabel1 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        jLabel4 = new javax.swing.JLabel();
+        btnHome = new javax.swing.JButton();
+        btnDaftarAkun = new javax.swing.JButton();
+        btnDaftarBuku = new javax.swing.JButton();
+        btnDaftarPinjam = new javax.swing.JButton();
+        btnAkun = new javax.swing.JButton();
+        btnTeam = new javax.swing.JButton();
         judulPanel = new javax.swing.JPanel();
         btnLogout = new javax.swing.JButton();
         MainPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Perpustakaan Bukuin");
-        setPreferredSize(new java.awt.Dimension(1200, 800));
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -47,7 +55,40 @@ public class MainView extends javax.swing.JFrame {
         menuPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/logo_bukuin.png"))); // NOI18N
-        menuPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, -1, -1));
+        menuPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, 180, 50));
+
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("Team");
+        menuPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 580, 60, 30));
+
+        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setText("Menu");
+        menuPanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, 60, 30));
+
+        jLabel4.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel4.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel4.setText("Akun");
+        menuPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 460, 60, 30));
+
+        btnHome.setText("Home");
+        menuPanel.add(btnHome, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 170, 180, 50));
+
+        btnDaftarAkun.setText("Daftar Akun");
+        menuPanel.add(btnDaftarAkun, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 240, 180, 50));
+
+        btnDaftarBuku.setText("Daftar Buku");
+        menuPanel.add(btnDaftarBuku, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, 180, 50));
+
+        btnDaftarPinjam.setText("Daftar Pinjam");
+        menuPanel.add(btnDaftarPinjam, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, 180, 50));
+
+        btnAkun.setText("Akun");
+        menuPanel.add(btnAkun, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 490, 180, 50));
+
+        btnTeam.setText("Team");
+        menuPanel.add(btnTeam, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 610, 180, 50));
 
         masterPanel.add(menuPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 310, 800));
 
@@ -125,8 +166,17 @@ public class MainView extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel MainPanel;
+    private javax.swing.JButton btnAkun;
+    private javax.swing.JButton btnDaftarAkun;
+    private javax.swing.JButton btnDaftarBuku;
+    private javax.swing.JButton btnDaftarPinjam;
+    private javax.swing.JButton btnHome;
     private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnTeam;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JLabel jLabel4;
     private javax.swing.JPanel judulPanel;
     private javax.swing.JPanel masterPanel;
     private javax.swing.JPanel menuPanel;
