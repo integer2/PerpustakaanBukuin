@@ -27,18 +27,65 @@ public class DaftarAkunView extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTextArea1 = new javax.swing.JTextArea();
+        DaftarAkunPanel = new javax.swing.JPanel();
+        DaftarMainPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        TabelAkunPanel = new javax.swing.JPanel();
+        jTextField1 = new javax.swing.JTextField();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
-        layout.setHorizontalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 400, Short.MAX_VALUE)
-        );
-        layout.setVerticalGroup(
-            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGap(0, 300, Short.MAX_VALUE)
-        );
+        jTextArea1.setColumns(20);
+        jTextArea1.setRows(5);
+        jScrollPane1.setViewportView(jTextArea1);
+
+        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+        setPreferredSize(new java.awt.Dimension(830, 630));
+        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        DaftarAkunPanel.setBackground(new java.awt.Color(255, 255, 255));
+        DaftarAkunPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        DaftarMainPanel.setBackground(new java.awt.Color(255, 255, 255));
+        DaftarMainPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255)));
+        DaftarMainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(0, 102, 255));
+        jLabel1.setText("DAFTAR AKUN");
+        DaftarMainPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 230, 70));
+
+        DaftarAkunPanel.add(DaftarMainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 750, 90));
+
+        TabelAkunPanel.setBackground(new java.awt.Color(255, 255, 255));
+        TabelAkunPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jTextField1.setText("search");
+        TabelAkunPanel.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 50));
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null},
+                {null, null, null, null, null}
+            },
+            new String [] {
+                "No Peminjaman", "Nama Peminjam", "Tgl Peminjaman", "Tgl Pengembalian", "Status"
+            }
+        ));
+        jTable1.setRowHeight(50);
+        jScrollPane2.setViewportView(jTable1);
+
+        TabelAkunPanel.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 750, 250));
+
+        DaftarAkunPanel.add(TabelAkunPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, 750, 320));
+
+        getContentPane().add(DaftarAkunPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 830, 630));
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -79,5 +126,14 @@ public class DaftarAkunView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JPanel DaftarAkunPanel;
+    private javax.swing.JPanel DaftarMainPanel;
+    private javax.swing.JPanel TabelAkunPanel;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTextArea jTextArea1;
+    private javax.swing.JTextField jTextField1;
     // End of variables declaration//GEN-END:variables
 }
