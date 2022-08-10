@@ -5,10 +5,15 @@
  */
 package perpustakaanbukuin.apps.main;
 
+import perpustakaanbukuin.apps.view.MainView;
+
 /**
  *
  * @author ASUS
  */
 public class Main {
     
+    public static void main(String[] args) {
+        new MainView();
+    }
 }
