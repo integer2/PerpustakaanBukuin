@@ -5,6 +5,8 @@
  */
 package perpustakaanbukuin.apps.main;
 
+import perpustakaanbukuin.apps.view.AdminMainView;
+
 
 
 /**
@@ -14,6 +16,6 @@ package perpustakaanbukuin.apps.main;
 public class Main {
     
     public static void main(String[] args) {
-        
+        new AdminMainView();
     }
 }

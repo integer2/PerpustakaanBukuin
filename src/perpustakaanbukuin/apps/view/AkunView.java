@@ -5,6 +5,11 @@
  */
 package perpustakaanbukuin.apps.view;
 
+import java.awt.Color;
+import java.awt.Font;
+import javax.swing.JPanel;
+import javax.swing.border.Border;
+
 /**
  *
  * @author Pauli Yudha Gultom
@@ -12,12 +17,16 @@ package perpustakaanbukuin.apps.view;
 public class AkunView extends javax.swing.JFrame {
 
     /**
-     * Creates new form AkunView
+     * Creates new form AdminDashboardView
      */
     public AkunView() {
         initComponents();
     }
 
+    public JPanel getMainPanel() {
+        return mainPanel;
+    }
+    
     /**
      * This method is called from within the constructor to initialize the form.
      * WARNING: Do NOT modify this code. The content of this method is always
@@ -27,72 +36,124 @@ public class AkunView extends javax.swing.JFrame {
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
-        AkunPanel = new javax.swing.JPanel();
-        AkunMainPanel = new javax.swing.JPanel();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable2 = new javax.swing.JTable();
+        jTextField1 = new javax.swing.JTextField();
+        mainPanel = new javax.swing.JPanel();
+        jPanel3 = new javax.swing.JPanel();
+        jPanel4 = new javax.swing.JPanel();
+        searchIcon = new javax.swing.JLabel();
+        inputCari = new javax.swing.JTextField();
+        refreshButton = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tablePengguna = new javax.swing.JTable();
+        jPanel2 = new javax.swing.JPanel();
         jLabel1 = new javax.swing.JLabel();
-        AkunMenuPanel = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jLabel3 = new javax.swing.JLabel();
-        txtPasswrd = new javax.swing.JTextField();
-        jLabel4 = new javax.swing.JLabel();
-        jLabel5 = new javax.swing.JLabel();
-        jLabel6 = new javax.swing.JLabel();
-        txtNama = new javax.swing.JTextField();
-        txtEmail = new javax.swing.JTextField();
-        btnSimpan = new javax.swing.JButton();
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        jTable2.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null},
+                {null, null, null, null}
+            },
+            new String [] {
+                "Title 1", "Title 2", "Title 3", "Title 4"
+            }
+        ));
+        jScrollPane2.setViewportView(jTable2);
+
+        jTextField1.setText("jTextField1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(830, 630));
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        getContentPane().setLayout(new java.awt.CardLayout());
 
-        AkunPanel.setBackground(new java.awt.Color(255, 255, 255));
-        AkunPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        mainPanel.setBackground(new java.awt.Color(255, 255, 255));
+        mainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        AkunMainPanel.setBackground(new java.awt.Color(255, 255, 255));
-        AkunMainPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255)));
-        AkunMainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 102, 255));
-        jLabel1.setText("PENGATURAN AKUN");
-        AkunMainPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 260, 70));
+        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(158, 158, 158), 1, true));
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        AkunPanel.add(AkunMainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 750, 90));
+        searchIcon.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        searchIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/cari.png"))); // NOI18N
+        jPanel4.add(searchIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(9, 14, 16, 16));
 
-        AkunMenuPanel.setBackground(new java.awt.Color(255, 255, 255));
-        AkunMenuPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        inputCari.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        inputCari.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jPanel4.add(inputCari, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 10, 252, -1));
 
-        jLabel2.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        jLabel2.setText("DATA AKUN");
-        AkunMenuPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 190, 120, 50));
+        jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 330, 44));
 
-        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
-        jLabel3.setText("Password");
-        AkunMenuPanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 250, 100, -1));
-        AkunMenuPanel.add(txtPasswrd, new org.netbeans.lib.awtextra.AbsoluteConstraints(410, 290, 340, 50));
+        refreshButton.setBackground(new java.awt.Color(255, 190, 100));
+        refreshButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/refresh.png"))); // NOI18N
+        refreshButton.setBorder(null);
+        jPanel3.add(refreshButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 0, 54, 44));
 
-        jLabel4.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        jLabel4.setText("DATA DIRI");
-        AkunMenuPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 120, 50));
+        jScrollPane3.setBackground(new java.awt.Color(255, 255, 255));
 
-        jLabel5.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
-        jLabel5.setText("Nama");
-        AkunMenuPanel.add(jLabel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 100, -1));
+        tablePengguna.setAutoCreateRowSorter(true);
+        tablePengguna.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
+        tablePengguna.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        tablePengguna.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
 
-        jLabel6.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
-        jLabel6.setText("Email");
-        AkunMenuPanel.add(jLabel6, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 250, 100, -1));
-        AkunMenuPanel.add(txtNama, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 90, 340, 50));
-        AkunMenuPanel.add(txtEmail, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 290, 340, 50));
+            },
+            new String [] {
+                "Nama", "Email", "Username", "Tanggal Dibuat"
+            }
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false
+            };
 
-        AkunPanel.add(AkunMenuPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, 750, 420));
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tablePengguna.setGridColor(new java.awt.Color(255, 255, 255));
+        tablePengguna.setIntercellSpacing(new java.awt.Dimension(5, 5));
+        tablePengguna.setRowHeight(24);
+        jScrollPane3.setViewportView(tablePengguna);
+        tablePengguna.getTableHeader().setFont(new Font(Font.SANS_SERIF, Font.BOLD, 16));
+        tablePengguna.getTableHeader().setForeground(Color.white);
+        tablePengguna.getTableHeader().setBackground(new Color(27, 143, 227));
+        tablePengguna.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 16));
 
-        btnSimpan.setBackground(new java.awt.Color(255, 190, 100));
-        btnSimpan.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        btnSimpan.setText("SIMPAN");
-        AkunPanel.add(btnSimpan, new org.netbeans.lib.awtextra.AbsoluteConstraints(623, 569, 160, 40));
+        jPanel3.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 890, 320));
 
-        getContentPane().add(AkunPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 830, 630));
+        mainPanel.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 110, 892, 400));
+
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(27, 143, 227), 1, true));
+        jPanel2.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 20)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(27, 143, 227));
+        jLabel1.setText("Daftar Pengguna");
+        jPanel2.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 14, -1, -1));
+
+        mainPanel.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 25, 892, 59));
+
+        getContentPane().add(mainPanel, "card2");
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -108,7 +169,7 @@ public class AkunView extends javax.swing.JFrame {
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
+                if ("Metal".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
@@ -123,6 +184,9 @@ public class AkunView extends javax.swing.JFrame {
             java.util.logging.Logger.getLogger(AkunView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
         }
         //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
+        //</editor-fold>
 
         /* Create and display the form */
         java.awt.EventQueue.invokeLater(new Runnable() {
@@ -133,18 +197,20 @@ public class AkunView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel AkunMainPanel;
-    private javax.swing.JPanel AkunMenuPanel;
-    private javax.swing.JPanel AkunPanel;
-    private javax.swing.JButton btnSimpan;
+    private javax.swing.JTextField inputCari;
     private javax.swing.JLabel jLabel1;
-    private javax.swing.JLabel jLabel2;
-    private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JLabel jLabel5;
-    private javax.swing.JLabel jLabel6;
-    private javax.swing.JTextField txtEmail;
-    private javax.swing.JTextField txtNama;
-    private javax.swing.JTextField txtPasswrd;
+    private javax.swing.JPanel jPanel2;
+    private javax.swing.JPanel jPanel3;
+    private javax.swing.JPanel jPanel4;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JScrollPane jScrollPane2;
+    private javax.swing.JScrollPane jScrollPane3;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTable jTable2;
+    private javax.swing.JTextField jTextField1;
+    private javax.swing.JPanel mainPanel;
+    private javax.swing.JButton refreshButton;
+    private javax.swing.JLabel searchIcon;
+    private javax.swing.JTable tablePengguna;
     // End of variables declaration//GEN-END:variables
 }

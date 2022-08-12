@@ -5,6 +5,11 @@
  */
 package perpustakaanbukuin.apps.view;
 
+import java.awt.Color;
+import java.awt.Font;
+import javax.swing.JPanel;
+import javax.swing.border.Border;
+
 /**
  *
  * @author Pauli Yudha Gultom
@@ -16,6 +21,10 @@ public class AdminDashboardView extends javax.swing.JFrame {
      */
     public AdminDashboardView() {
         initComponents();
+    }
+
+    public JPanel getMainPanel() {
+        return mainPanel;
     }
 
     /**
@@ -32,18 +41,24 @@ public class AdminDashboardView extends javax.swing.JFrame {
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable2 = new javax.swing.JTable();
         jTextField1 = new javax.swing.JTextField();
-        AdminDashboardPanel = new javax.swing.JPanel();
-        jPanel1 = new javax.swing.JPanel();
-        jPanel4 = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
-        jPanel3 = new javax.swing.JPanel();
-        jLabel3 = new javax.swing.JLabel();
+        mainPanel = new javax.swing.JPanel();
         jPanel2 = new javax.swing.JPanel();
-        jLabel4 = new javax.swing.JLabel();
-        jPanel5 = new javax.swing.JPanel();
-        jTextField2 = new javax.swing.JTextField();
-        jScrollPane4 = new javax.swing.JScrollPane();
-        jTable4 = new javax.swing.JTable();
+        totalBukuPanel = new javax.swing.JPanel();
+        jLabel2 = new javax.swing.JLabel();
+        txtTotalBuku = new javax.swing.JLabel();
+        totalPeminjamanPanel = new javax.swing.JPanel();
+        jLabel3 = new javax.swing.JLabel();
+        txtTotalPeminjam = new javax.swing.JLabel();
+        totalPenggunaPanel = new javax.swing.JPanel();
+        jLabel1 = new javax.swing.JLabel();
+        txtToatalPengguna = new javax.swing.JLabel();
+        jPanel3 = new javax.swing.JPanel();
+        jPanel4 = new javax.swing.JPanel();
+        searchIcon = new javax.swing.JLabel();
+        inputCari = new javax.swing.JTextField();
+        refreshButton = new javax.swing.JButton();
+        jScrollPane3 = new javax.swing.JScrollPane();
+        tableDashboard = new javax.swing.JTable();
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
@@ -74,113 +89,119 @@ public class AdminDashboardView extends javax.swing.JFrame {
         jTextField1.setText("jTextField1");
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(880, 630));
-        getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        setPreferredSize(new java.awt.Dimension(954, 690));
+        getContentPane().setLayout(new java.awt.CardLayout());
 
-        AdminDashboardPanel.setAlignmentX(40.0F);
-        AdminDashboardPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
-        getContentPane().add(AdminDashboardPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, -1, 630));
+        mainPanel.setBackground(new java.awt.Color(255, 255, 255));
+        mainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jPanel1.setLayout(new java.awt.GridLayout(1, 0, 14, 0));
+        jPanel2.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel2.setLayout(new java.awt.GridLayout(1, 0, 15, 0));
 
-        jPanel4.setBackground(new java.awt.Color(255, 190, 100));
+        totalBukuPanel.setBackground(new java.awt.Color(255, 190, 100));
+        totalBukuPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel2.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
-        jLabel2.setText("TOTAL BUKU");
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("Total Buku");
+        totalBukuPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 20, -1, -1));
 
-        javax.swing.GroupLayout jPanel4Layout = new javax.swing.GroupLayout(jPanel4);
-        jPanel4.setLayout(jPanel4Layout);
-        jPanel4Layout.setHorizontalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(79, Short.MAX_VALUE))
-        );
-        jPanel4Layout.setVerticalGroup(
-            jPanel4Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel4Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(80, Short.MAX_VALUE))
-        );
+        txtTotalBuku.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
+        txtTotalBuku.setForeground(new java.awt.Color(255, 255, 255));
+        txtTotalBuku.setText("200");
+        totalBukuPanel.add(txtTotalBuku, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 64, 246, -1));
 
-        jPanel1.add(jPanel4);
+        jPanel2.add(totalBukuPanel);
 
-        jPanel3.setBackground(new java.awt.Color(72, 220, 191));
+        totalPeminjamanPanel.setBackground(new java.awt.Color(72, 220, 191));
+        totalPeminjamanPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel3.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
-        jLabel3.setText("TOTAL PEMINJAMAN");
+        jLabel3.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel3.setText("Total Peminjam");
+        totalPeminjamanPanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 20, -1, -1));
 
-        javax.swing.GroupLayout jPanel3Layout = new javax.swing.GroupLayout(jPanel3);
-        jPanel3.setLayout(jPanel3Layout);
-        jPanel3Layout.setHorizontalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 182, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(57, Short.MAX_VALUE))
-        );
-        jPanel3Layout.setVerticalGroup(
-            jPanel3Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel3Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(80, Short.MAX_VALUE))
-        );
+        txtTotalPeminjam.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
+        txtTotalPeminjam.setForeground(new java.awt.Color(255, 255, 255));
+        txtTotalPeminjam.setText("200");
+        totalPeminjamanPanel.add(txtTotalPeminjam, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 64, 246, -1));
 
-        jPanel1.add(jPanel3);
+        jPanel2.add(totalPeminjamanPanel);
 
-        jPanel2.setBackground(new java.awt.Color(255, 104, 129));
+        totalPenggunaPanel.setBackground(new java.awt.Color(255, 104, 129));
+        totalPenggunaPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel4.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
-        jLabel4.setText("TOTAL PENGGUNA");
+        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel1.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel1.setText("Total Pengguna");
+        totalPenggunaPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 20, -1, -1));
 
-        javax.swing.GroupLayout jPanel2Layout = new javax.swing.GroupLayout(jPanel2);
-        jPanel2.setLayout(jPanel2Layout);
-        jPanel2Layout.setHorizontalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 160, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(79, Short.MAX_VALUE))
-        );
-        jPanel2Layout.setVerticalGroup(
-            jPanel2Layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
-            .addGroup(jPanel2Layout.createSequentialGroup()
-                .addContainerGap()
-                .addComponent(jLabel4, javax.swing.GroupLayout.PREFERRED_SIZE, 31, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(80, Short.MAX_VALUE))
-        );
+        txtToatalPengguna.setFont(new java.awt.Font("Tahoma", 1, 36)); // NOI18N
+        txtToatalPengguna.setForeground(new java.awt.Color(255, 255, 255));
+        txtToatalPengguna.setText("200");
+        totalPenggunaPanel.add(txtToatalPengguna, new org.netbeans.lib.awtextra.AbsoluteConstraints(21, 64, 246, -1));
 
-        jPanel1.add(jPanel2);
+        jPanel2.add(totalPenggunaPanel);
 
-        getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 20, 790, 127));
+        mainPanel.add(jPanel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 11, 892, 138));
 
-        jPanel5.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
+        jPanel3.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel3.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jTextField2.setText("search ");
-        jPanel5.add(jTextField2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 40));
+        jPanel4.setBackground(new java.awt.Color(255, 255, 255));
+        jPanel4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(158, 158, 158), 1, true));
+        jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jTable4.setModel(new javax.swing.table.DefaultTableModel(
+        searchIcon.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        searchIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/cari.png"))); // NOI18N
+        jPanel4.add(searchIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(9, 14, 16, 16));
+
+        inputCari.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
+        inputCari.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
+        jPanel4.add(inputCari, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 10, 252, -1));
+
+        jPanel3.add(jPanel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 330, 44));
+
+        refreshButton.setBackground(new java.awt.Color(255, 190, 100));
+        refreshButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/refresh.png"))); // NOI18N
+        refreshButton.setBorder(null);
+        jPanel3.add(refreshButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 0, 54, 44));
+
+        jScrollPane3.setBackground(new java.awt.Color(255, 255, 255));
+
+        tableDashboard.setAutoCreateRowSorter(true);
+        tableDashboard.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(255, 255, 255)));
+        tableDashboard.setFont(new java.awt.Font("Tahoma", 0, 14)); // NOI18N
+        tableDashboard.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+
             },
             new String [] {
-                "No Peminjaman", "Nama Peminjam", "Tgl Peminjaman", "Tgl Kembali", "Status"
+                "No Peminjaman", "Nama Peminjam", "Tgl Peminjaman", "Tgl Pengembalian", "Status"
             }
-        ));
-        jTable4.setRowHeight(50);
-        jScrollPane4.setViewportView(jTable4);
+        ) {
+            boolean[] canEdit = new boolean [] {
+                false, false, false, false, false
+            };
 
-        jPanel5.add(jScrollPane4, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 50, 790, 330));
+            public boolean isCellEditable(int rowIndex, int columnIndex) {
+                return canEdit [columnIndex];
+            }
+        });
+        tableDashboard.setGridColor(new java.awt.Color(255, 255, 255));
+        tableDashboard.setIntercellSpacing(new java.awt.Dimension(5, 5));
+        tableDashboard.setRowHeight(24);
+        jScrollPane3.setViewportView(tableDashboard);
+        tableDashboard.getTableHeader().setFont(new Font(Font.SANS_SERIF, Font.BOLD, 16));
+        tableDashboard.getTableHeader().setForeground(Color.white);
+        tableDashboard.getTableHeader().setBackground(new Color(27, 143, 227));
+        tableDashboard.setFont(new Font(Font.SANS_SERIF, Font.PLAIN, 16));
 
-        getContentPane().add(jPanel5, new org.netbeans.lib.awtextra.AbsoluteConstraints(40, 180, 790, 380));
+        jPanel3.add(jScrollPane3, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 890, 320));
+
+        mainPanel.add(jPanel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(22, 214, 892, 400));
+
+        getContentPane().add(mainPanel, "card2");
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
@@ -196,7 +217,7 @@ public class AdminDashboardView extends javax.swing.JFrame {
          */
         try {
             for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
+                if ("Metal".equals(info.getName())) {
                     javax.swing.UIManager.setLookAndFeel(info.getClassName());
                     break;
                 }
@@ -221,22 +242,28 @@ public class AdminDashboardView extends javax.swing.JFrame {
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
-    private javax.swing.JPanel AdminDashboardPanel;
+    private javax.swing.JTextField inputCari;
+    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
-    private javax.swing.JLabel jLabel4;
-    private javax.swing.JPanel jPanel1;
     private javax.swing.JPanel jPanel2;
     private javax.swing.JPanel jPanel3;
     private javax.swing.JPanel jPanel4;
-    private javax.swing.JPanel jPanel5;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JScrollPane jScrollPane2;
-    private javax.swing.JScrollPane jScrollPane4;
+    private javax.swing.JScrollPane jScrollPane3;
     private javax.swing.JTable jTable1;
     private javax.swing.JTable jTable2;
-    private javax.swing.JTable jTable4;
     private javax.swing.JTextField jTextField1;
-    private javax.swing.JTextField jTextField2;
+    private javax.swing.JPanel mainPanel;
+    private javax.swing.JButton refreshButton;
+    private javax.swing.JLabel searchIcon;
+    private javax.swing.JTable tableDashboard;
+    private javax.swing.JPanel totalBukuPanel;
+    private javax.swing.JPanel totalPeminjamanPanel;
+    private javax.swing.JPanel totalPenggunaPanel;
+    private javax.swing.JLabel txtToatalPengguna;
+    private javax.swing.JLabel txtTotalBuku;
+    private javax.swing.JLabel txtTotalPeminjam;
     // End of variables declaration//GEN-END:variables
 }
