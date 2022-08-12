@@ -5,13 +5,11 @@
  */
 package perpustakaanbukuin.apps.controller;
 
-import perpustakaanbukuin.apps.view.AboutView;
 import perpustakaanbukuin.apps.view.AdminDashboardView;
 import perpustakaanbukuin.apps.view.AdminKelolaBukuView;
 import perpustakaanbukuin.apps.view.AdminMainView;
 import perpustakaanbukuin.apps.view.AdminPeminjamanView;
 import perpustakaanbukuin.apps.view.AdminPenggunaView;
-import perpustakaanbukuin.apps.view.AkunView;
 
 /**
  *
@@ -24,8 +22,6 @@ public class MenuAdminController {
     private AdminKelolaBukuView kelolaBukuView;
     private AdminPeminjamanView peminjamanView;
     private AdminPenggunaView penggunaView;
-    private AkunView akunView;
-    private AboutView aboutView;
 
     public void setMainView(AdminMainView mainView) {
         this.mainView = mainView;
@@ -47,14 +43,6 @@ public class MenuAdminController {
         this.penggunaView = penggunaView;
     }
 
-    public void setAkunView(AkunView akunView) {
-        this.akunView = akunView;
-    }
-
-    public void setAboutView(AboutView aboutView) {
-        this.aboutView = aboutView;
-    }
-
     public void halamanDashboard(AdminMainView mainView) {
         mainView.getMainPanel().removeAll();
         mainView.getMainPanel().repaint();
@@ -65,7 +53,7 @@ public class MenuAdminController {
         mainView.getMainPanel().revalidate();
     }
 
-    public void halamaKelolaBuku(AdminMainView mainView) {
+    public void halamanKelolaBuku(AdminMainView mainView) {
         mainView.getMainPanel().removeAll();
         mainView.getMainPanel().repaint();
         mainView.getMainPanel().revalidate();
@@ -75,7 +63,7 @@ public class MenuAdminController {
         mainView.getMainPanel().revalidate();
     }
 
-    public void halamanPeminjaman(AdminMainView mainView) {
+    public void halamanPeminjamanView(AdminMainView mainView) {
         mainView.getMainPanel().removeAll();
         mainView.getMainPanel().repaint();
         mainView.getMainPanel().revalidate();
@@ -85,32 +73,12 @@ public class MenuAdminController {
         mainView.getMainPanel().revalidate();
     }
 
-    public void halamanPengguna(AdminMainView mainView) {
+    public void halamanPenggunaView(AdminMainView mainView) {
         mainView.getMainPanel().removeAll();
         mainView.getMainPanel().repaint();
         mainView.getMainPanel().revalidate();
 
         mainView.getMainPanel().add(penggunaView.getMainPanel());
-        mainView.getMainPanel().repaint();
-        mainView.getMainPanel().revalidate();
-    }
-
-    public void halamanAkun(AdminMainView mainView) {
-        mainView.getMainPanel().removeAll();
-        mainView.getMainPanel().repaint();
-        mainView.getMainPanel().revalidate();
-
-        mainView.getMainPanel().add(akunView.getMainPanel());
-        mainView.getMainPanel().repaint();
-        mainView.getMainPanel().revalidate();
-    }
-    
-    public void halamanAbout(AdminMainView mainView) {
-        mainView.getMainPanel().removeAll();
-        mainView.getMainPanel().repaint();
-        mainView.getMainPanel().revalidate();
-
-        mainView.getMainPanel().add(aboutView.getMainPanel());
         mainView.getMainPanel().repaint();
         mainView.getMainPanel().revalidate();
     }

@@ -147,7 +147,7 @@
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/perpustakaanbukuin/apps/asset/daftar-pinjam.png"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Kelola Buku"/>
+                <Property name="text" type="java.lang.String" value="Daftar Buku"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
                     <EmptyBorder/>
@@ -178,7 +178,7 @@
                 <Property name="icon" type="javax.swing.Icon" editor="org.netbeans.modules.form.editors2.IconEditor">
                   <Image iconType="3" name="/perpustakaanbukuin/apps/asset/daftar-buku.png"/>
                 </Property>
-                <Property name="text" type="java.lang.String" value="Peminjaman"/>
+                <Property name="text" type="java.lang.String" value="Daftar Pinjam"/>
                 <Property name="border" type="javax.swing.border.Border" editor="org.netbeans.modules.form.editors2.BorderEditor">
                   <Border info="org.netbeans.modules.form.compat2.border.EmptyBorderInfo">
                     <EmptyBorder/>
