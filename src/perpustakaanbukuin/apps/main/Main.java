@@ -6,6 +6,7 @@
 package perpustakaanbukuin.apps.main;
 
 import perpustakaanbukuin.apps.view.AdminMainView;
+import perpustakaanbukuin.apps.view.CustomerMainView;
 
 
 
@@ -16,6 +17,6 @@ import perpustakaanbukuin.apps.view.AdminMainView;
 public class Main {
     
     public static void main(String[] args) {
-        new AdminMainView();
+        new CustomerMainView();
     }
 }
