@@ -6,6 +6,9 @@
 package perpustakaanbukuin.apps.controller;
 
 import java.sql.SQLException;
+
+import javax.swing.JOptionPane;
+
 import perpustakaanbukuin.apps.database.BukuinDB;
 import perpustakaanbukuin.apps.entity.User;
 import perpustakaanbukuin.apps.exception.UserException;
@@ -78,8 +81,40 @@ public class AuthController {
         }
     }
 
-    public void register(AuthRegisterView registerView) throws UserException {
-
+    public void register(AuthRegisterView registerView) throws UserException, SQLException {
+        String nama = registerView.getInputNama().getText();
+        String email = registerView.getInputEmail().getText();
+        String password = registerView.getInputPassword().getText();
+        String confirmPassword = registerView.getInputConfirmPassword().getText();
+        if (nama.isEmpty()) {
+            throw new UserException("Nama harus diisi");
+        }
+        if (email.isEmpty()) {
+            throw new UserException("Email harus diisi");
+        }
+        if (!email.contains("@")) {
+            throw new UserException("Email tidak valid");
+        }
+        if (password.isEmpty()) {
+            throw new UserException("Password harus diisi");
+        }
+        if (confirmPassword.isEmpty()) {
+            throw new UserException("Konfirmasi password harus diisi");
+        }
+        if (!password.equals(confirmPassword)) {
+            throw new UserException("Password dan konfirmasi password tidak sama");
+        }
+        userModel.setRole_id(3);
+        userModel.setNama(nama);
+        userModel.setEmail(email);
+        userModel.setPassword(password);
+        try {
+            userModel.register();
+            JOptionPane.showMessageDialog(authMainView, "Pendaftaran berhasil");
+        } catch (SQLException | UserException e) {
+            System.out.println(e.getMessage());
+            throw new UserException(e.getMessage());
+        }
     }
 
     public void logoutAdmin(AdminMainView mainView) {

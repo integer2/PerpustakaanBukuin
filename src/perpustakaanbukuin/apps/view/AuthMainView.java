@@ -38,6 +38,7 @@ public class AuthMainView extends javax.swing.JFrame {
         
         registerView.setMenuAuthController(controller);
         registerView.setAuthMainView(this);
+        registerView.setAuthController(authController);
         
         loginView.setMenuAuthController(controller);
         loginView.setAuthMainView(this);
