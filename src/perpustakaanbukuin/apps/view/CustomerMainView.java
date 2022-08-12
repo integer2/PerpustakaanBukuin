@@ -160,6 +160,11 @@ public class CustomerMainView extends javax.swing.JFrame {
         btnLogout.setForeground(new java.awt.Color(255, 255, 255));
         btnLogout.setText("Logout");
         btnLogout.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 104, 129), 1, true));
+        btnLogout.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnLogoutMouseClicked(evt);
+            }
+        });
 
         textHello.setFont(new java.awt.Font("Tahoma", 1, 20)); // NOI18N
         textHello.setForeground(new java.awt.Color(27, 143, 227));
@@ -209,6 +214,10 @@ public class CustomerMainView extends javax.swing.JFrame {
     private void btnAboutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAboutMouseClicked
         controller.halamanAbout(this);
     }//GEN-LAST:event_btnAboutMouseClicked
+
+    private void btnLogoutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnLogoutMouseClicked
+        authController.logouUser(this);
+    }//GEN-LAST:event_btnLogoutMouseClicked
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel MainPanel;
