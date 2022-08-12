@@ -8,7 +8,9 @@ package perpustakaanbukuin.apps.database;
 import com.mysql.jdbc.jdbc2.optional.MysqlDataSource;
 import java.sql.Connection;
 import java.sql.SQLException;
+import perpustakaanbukuin.apps.impl.DataCounterDaoImpl;
 import perpustakaanbukuin.apps.impl.UserDaoImpl;
+import perpustakaanbukuin.apps.service.DataCounterDao;
 import perpustakaanbukuin.apps.service.UserDao;
 
 /**
@@ -19,6 +21,7 @@ public class BukuinDB {
 
     private static Connection connection;
     private static UserDao userDao;
+    private static DataCounterDao dataCounterDao;
 
     public static Connection getConnection() throws SQLException {
 
@@ -34,12 +37,18 @@ public class BukuinDB {
         }
         return connection;
     }
-    
+
     public static UserDao getUserDao() throws SQLException {
-        if(userDao == null) {
+        if (userDao == null) {
             userDao = new UserDaoImpl(getConnection());
         }
         return userDao;
     }
-        
+
+    public static DataCounterDao getDataCounterDao() throws SQLException {
+        if (dataCounterDao == null) {
+            dataCounterDao = new DataCounterDaoImpl(getConnection());
+        }
+        return dataCounterDao;
+    }
 }
