@@ -27,7 +27,7 @@ public class UserDaoImpl implements UserDao {
     private final String updateUser = "CALL update_user(?, ?, ?, ?)";
     private final String deleteUser = "CALL delete_user(?)";
     private final String getUser = "CALL get_user(?)";
-    private final String geteUserEmailPassword = "CALL get_user_EmailPassword(?)";
+    private final String geteUserEmailPassword = "CALL get_user_EmailPassword(?, ?)";
     private final String getAllUser = "SELECT * FROM user";
 
     public UserDaoImpl(Connection connection) {
@@ -183,7 +183,7 @@ public class UserDaoImpl implements UserDao {
             if (resultSet.next()) {
                 user = new User();
                 user.setUid(resultSet.getInt("uid"));
-                user.setRole_id(resultSet.getInt("role_id"));
+                user.setRole_id(resultSet.getInt("roleid"));
                 user.setNama(resultSet.getString("nama"));
                 user.setEmail(resultSet.getString("email"));
                 user.setPassword(resultSet.getString("password"));

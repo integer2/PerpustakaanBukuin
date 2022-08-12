@@ -7,7 +7,9 @@ package perpustakaanbukuin.apps.view;
 
 import javax.swing.JFrame;
 import javax.swing.JPanel;
+import perpustakaanbukuin.apps.controller.AuthController;
 import perpustakaanbukuin.apps.controller.MenuCustomerController;
+import perpustakaanbukuin.apps.model.UserModel;
 
 /**
  *
@@ -21,10 +23,11 @@ public class CustomerMainView extends javax.swing.JFrame {
     AkunView akunView;
     AboutView aboutView;
 
-    /**
-     * Creates new form MainView
-     */
-    public CustomerMainView() {
+    private AuthController authController;
+
+    public CustomerMainView(AuthController authController) {
+        this.authController = authController;
+
         controller = new MenuCustomerController();
         katalogBukuView = new CustomerKatalogBukuView();
         pustakaSayaView = new CustomerPustakaSayaView();
@@ -40,9 +43,15 @@ public class CustomerMainView extends javax.swing.JFrame {
 
         controller.halamanKatalogBuku(this);
 
+        textHello.setText("Hello, " + authController.getUserModel().getNama());
+
         setExtendedState(JFrame.MAXIMIZED_HORIZ);
         setVisible(true);
         setResizable(false);
+    }
+
+    public void setAuthController(AuthController authController) {
+        this.authController = authController;
     }
 
     public JPanel getMainPanel() {
@@ -66,7 +75,7 @@ public class CustomerMainView extends javax.swing.JFrame {
         MainPanel = new javax.swing.JPanel();
         judulPanel = new javax.swing.JPanel();
         btnLogout = new javax.swing.JButton();
-        jLabel1 = new javax.swing.JLabel();
+        textHello = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Perpustakaan Bukuin");
@@ -152,9 +161,9 @@ public class CustomerMainView extends javax.swing.JFrame {
         btnLogout.setText("Logout");
         btnLogout.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 104, 129), 1, true));
 
-        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 20)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(27, 143, 227));
-        jLabel1.setText("Hello, Username");
+        textHello.setFont(new java.awt.Font("Tahoma", 1, 20)); // NOI18N
+        textHello.setForeground(new java.awt.Color(27, 143, 227));
+        textHello.setText("Hello, Username");
 
         javax.swing.GroupLayout judulPanelLayout = new javax.swing.GroupLayout(judulPanel);
         judulPanel.setLayout(judulPanelLayout);
@@ -162,7 +171,7 @@ public class CustomerMainView extends javax.swing.JFrame {
             judulPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, judulPanelLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 803, Short.MAX_VALUE)
+                .addComponent(textHello, javax.swing.GroupLayout.DEFAULT_SIZE, 803, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(25, 25, 25))
@@ -173,7 +182,7 @@ public class CustomerMainView extends javax.swing.JFrame {
                 .addContainerGap(32, Short.MAX_VALUE)
                 .addGroup(judulPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
                     .addComponent(btnLogout, javax.swing.GroupLayout.DEFAULT_SIZE, 44, Short.MAX_VALUE)
-                    .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                    .addComponent(textHello, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                 .addGap(34, 34, 34))
         );
 
@@ -201,44 +210,6 @@ public class CustomerMainView extends javax.swing.JFrame {
         controller.halamanAbout(this);
     }//GEN-LAST:event_btnAboutMouseClicked
 
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Metal".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ClassNotFoundException ex) {
-            java.util.logging.Logger.getLogger(CustomerMainView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (InstantiationException ex) {
-            java.util.logging.Logger.getLogger(CustomerMainView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (IllegalAccessException ex) {
-            java.util.logging.Logger.getLogger(CustomerMainView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        } catch (javax.swing.UnsupportedLookAndFeelException ex) {
-            java.util.logging.Logger.getLogger(CustomerMainView.class.getName()).log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-        //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new CustomerMainView().setVisible(true);
-            }
-        });
-    }
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JPanel MainPanel;
     private javax.swing.JButton btnAbout;
@@ -246,10 +217,10 @@ public class CustomerMainView extends javax.swing.JFrame {
     private javax.swing.JButton btnKatalogBuku;
     private javax.swing.JButton btnLogout;
     private javax.swing.JButton btnPustakaSaya;
-    private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JPanel judulPanel;
     private javax.swing.JPanel masterPanel;
     private javax.swing.JPanel menuPanel;
+    private javax.swing.JLabel textHello;
     // End of variables declaration//GEN-END:variables
 }

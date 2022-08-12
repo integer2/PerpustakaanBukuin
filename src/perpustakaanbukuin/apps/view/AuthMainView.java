@@ -8,6 +8,8 @@ package perpustakaanbukuin.apps.view;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import perpustakaanbukuin.apps.controller.MenuAuthController;
+import perpustakaanbukuin.apps.controller.AuthController;
+import perpustakaanbukuin.apps.model.UserModel;
 
 /**
  *
@@ -18,6 +20,8 @@ public class AuthMainView extends javax.swing.JFrame {
     MenuAuthController controller;
     AuthRegisterView registerView;
     AuthLoginView loginView;
+    AuthController authController;
+    UserModel userModel;
 
     /**
      * Creates new form AuthMainView
@@ -26,11 +30,18 @@ public class AuthMainView extends javax.swing.JFrame {
         controller = new MenuAuthController();
         registerView = new AuthRegisterView();
         loginView = new AuthLoginView();
+        authController = new AuthController();
+        userModel = new UserModel();
+        
+        authController.setUserModel(userModel);
+        authController.setMainView(this);
         
         registerView.setMenuAuthController(controller);
         registerView.setAuthMainView(this);
+        
         loginView.setMenuAuthController(controller);
         loginView.setAuthMainView(this);
+        loginView.setAuthController(authController);
         
         controller.setMainView(this);
         controller.setRegisterView(registerView);

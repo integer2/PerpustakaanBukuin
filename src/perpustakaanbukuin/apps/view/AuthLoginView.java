@@ -5,9 +5,17 @@
  */
 package perpustakaanbukuin.apps.view;
 
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JButton;
 import javax.swing.JLabel;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTextField;
 import perpustakaanbukuin.apps.controller.MenuAuthController;
+import perpustakaanbukuin.apps.controller.AuthController;
+import perpustakaanbukuin.apps.exception.UserException;
 
 /**
  *
@@ -17,19 +25,25 @@ public class AuthLoginView extends javax.swing.JFrame {
 
     private MenuAuthController menuAuthController;
     private AuthMainView authMainView;
+    private AuthController authController;
+
     /**
      * Creates new form AuthMainView
      */
     public AuthLoginView() {
         initComponents();
     }
-    
+
     public void setMenuAuthController(MenuAuthController authController) {
         this.menuAuthController = authController;
     }
-    
+
     public void setAuthMainView(AuthMainView authMainView) {
         this.authMainView = authMainView;
+    }
+
+    public void setAuthController(AuthController authController) {
+        this.authController = authController;
     }
 
     public JPanel getMainPanel() {
@@ -38,6 +52,14 @@ public class AuthLoginView extends javax.swing.JFrame {
 
     public JLabel getBtnHalamanRegistrasi() {
         return btnHalamanRegistrasi;
+    }
+
+    public JTextField getInputEmail() {
+        return inputEmail;
+    }
+
+    public JTextField getInputPassword() {
+        return inputPassword;
     }
 
     /**
@@ -98,6 +120,11 @@ public class AuthLoginView extends javax.swing.JFrame {
         btnDaftar.setForeground(new java.awt.Color(255, 255, 255));
         btnDaftar.setText("Masuk");
         btnDaftar.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(255, 190, 100), 1, true));
+        btnDaftar.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnDaftarMouseClicked(evt);
+            }
+        });
         mainPanel.add(btnDaftar, new org.netbeans.lib.awtextra.AbsoluteConstraints(80, 510, 444, 40));
 
         jPanel1.setBackground(new java.awt.Color(255, 255, 255));
@@ -126,6 +153,14 @@ public class AuthLoginView extends javax.swing.JFrame {
     private void btnHalamanRegistrasiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnHalamanRegistrasiMouseClicked
         menuAuthController.halamanRegister(authMainView);
     }//GEN-LAST:event_btnHalamanRegistrasiMouseClicked
+
+    private void btnDaftarMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDaftarMouseClicked
+        try {
+            authController.login(this);
+        } catch (UserException | SQLException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }//GEN-LAST:event_btnDaftarMouseClicked
 
     /**
      * @param args the command line arguments
