@@ -36,18 +36,17 @@ public class DaftarBukuView extends javax.swing.JFrame {
         jTable1 = new javax.swing.JTable();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(830, 630));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         DaftarBukuPanel.setBackground(new java.awt.Color(255, 255, 255));
         DaftarBukuPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         BukuMainPanel.setBackground(new java.awt.Color(255, 255, 255));
-        BukuMainPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255)));
+        BukuMainPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(27, 143, 227), new java.awt.Color(27, 143, 227), new java.awt.Color(27, 143, 227), new java.awt.Color(27, 143, 227)));
         BukuMainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jLabel1.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
-        jLabel1.setForeground(new java.awt.Color(0, 102, 255));
+        jLabel1.setForeground(new java.awt.Color(27, 143, 227));
         jLabel1.setText("KELOLA BUKU");
         BukuMainPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 230, 70));
 
@@ -56,7 +55,12 @@ public class DaftarBukuView extends javax.swing.JFrame {
         TabelBUkuPanel.setBackground(new java.awt.Color(255, 255, 255));
         TabelBUkuPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jTextField1.setText("search");
+        jTextField1.setText("  search");
+        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField1ActionPerformed(evt);
+            }
+        });
         TabelBUkuPanel.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 50));
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
@@ -75,7 +79,7 @@ public class DaftarBukuView extends javax.swing.JFrame {
         jTable1.setRowHeight(50);
         jScrollPane2.setViewportView(jTable1);
 
-        TabelBUkuPanel.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 60, 750, 250));
+        TabelBUkuPanel.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 750, 250));
 
         DaftarBukuPanel.add(TabelBUkuPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, 750, 320));
 
@@ -83,6 +87,10 @@ public class DaftarBukuView extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
 
     /**
      * @param args the command line arguments

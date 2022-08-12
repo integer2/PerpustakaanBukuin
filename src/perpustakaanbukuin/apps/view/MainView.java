@@ -29,19 +29,24 @@ public class MainView extends javax.swing.JFrame {
 
         masterPanel = new javax.swing.JPanel();
         menuPanel = new javax.swing.JPanel();
-        jLabel2 = new javax.swing.JLabel();
         jLabel1 = new javax.swing.JLabel();
         jLabel3 = new javax.swing.JLabel();
         jLabel4 = new javax.swing.JLabel();
-        btnHome = new javax.swing.JButton();
         btnDaftarAkun = new javax.swing.JButton();
         btnDaftarBuku = new javax.swing.JButton();
         btnDaftarPinjam = new javax.swing.JButton();
         btnAkun = new javax.swing.JButton();
         btnTeam = new javax.swing.JButton();
+        jLabel2 = new javax.swing.JLabel();
+        btnHome1 = new javax.swing.JButton();
         judulPanel = new javax.swing.JPanel();
-        btnLogout = new javax.swing.JButton();
+        jLabel5 = new javax.swing.JLabel();
+        jTextField1 = new javax.swing.JTextField();
+        btnHome = new javax.swing.JButton();
         MainPanel = new javax.swing.JPanel();
+        jMenuBar1 = new javax.swing.JMenuBar();
+        jMenu1 = new javax.swing.JMenu();
+        jMenu2 = new javax.swing.JMenu();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Perpustakaan Bukuin");
@@ -51,83 +56,152 @@ public class MainView extends javax.swing.JFrame {
         masterPanel.setBackground(new java.awt.Color(255, 255, 255));
         masterPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        menuPanel.setBackground(new java.awt.Color(0, 102, 255));
+        menuPanel.setBackground(new java.awt.Color(27, 143, 227));
         menuPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel2.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/logo_bukuin.png"))); // NOI18N
-        menuPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(60, 20, 180, 50));
-
-        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Poppins SemiBold", 1, 16)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(255, 255, 255));
         jLabel1.setText("Team");
-        menuPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 580, 60, 30));
+        menuPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 610, 60, 30));
 
-        jLabel3.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel3.setFont(new java.awt.Font("Poppins SemiBold", 1, 16)); // NOI18N
         jLabel3.setForeground(new java.awt.Color(255, 255, 255));
         jLabel3.setText("Menu");
         menuPanel.add(jLabel3, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 130, 60, 30));
 
-        jLabel4.setFont(new java.awt.Font("Tahoma", 1, 16)); // NOI18N
+        jLabel4.setFont(new java.awt.Font("Poppins SemiBold", 1, 16)); // NOI18N
         jLabel4.setForeground(new java.awt.Color(255, 255, 255));
         jLabel4.setText("Akun");
-        menuPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 460, 60, 30));
+        menuPanel.add(jLabel4, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 480, 60, 30));
 
-        btnHome.setText("Home");
-        menuPanel.add(btnHome, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 170, 180, 50));
-
+        btnDaftarAkun.setBackground(new java.awt.Color(27, 156, 243));
+        btnDaftarAkun.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnDaftarAkun.setForeground(new java.awt.Color(255, 255, 255));
         btnDaftarAkun.setText("Daftar Akun");
-        menuPanel.add(btnDaftarAkun, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 240, 180, 50));
+        btnDaftarAkun.setBorder(null);
+        menuPanel.add(btnDaftarAkun, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 250, 180, 50));
 
+        btnDaftarBuku.setBackground(new java.awt.Color(27, 156, 243));
+        btnDaftarBuku.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnDaftarBuku.setForeground(new java.awt.Color(255, 255, 255));
         btnDaftarBuku.setText("Daftar Buku");
-        menuPanel.add(btnDaftarBuku, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 310, 180, 50));
+        btnDaftarBuku.setBorder(null);
+        menuPanel.add(btnDaftarBuku, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 320, 180, 50));
 
+        btnDaftarPinjam.setBackground(new java.awt.Color(27, 156, 243));
+        btnDaftarPinjam.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnDaftarPinjam.setForeground(new java.awt.Color(255, 255, 255));
         btnDaftarPinjam.setText("Daftar Pinjam");
-        menuPanel.add(btnDaftarPinjam, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 380, 180, 50));
+        btnDaftarPinjam.setBorder(null);
+        menuPanel.add(btnDaftarPinjam, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 390, 180, 50));
 
+        btnAkun.setBackground(new java.awt.Color(27, 156, 243));
+        btnAkun.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnAkun.setForeground(new java.awt.Color(255, 255, 255));
         btnAkun.setText("Akun");
-        menuPanel.add(btnAkun, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 490, 180, 50));
+        btnAkun.setBorder(null);
+        menuPanel.add(btnAkun, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 520, 180, 50));
 
+        btnTeam.setBackground(new java.awt.Color(27, 156, 243));
+        btnTeam.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnTeam.setForeground(new java.awt.Color(255, 255, 255));
         btnTeam.setText("Team");
-        menuPanel.add(btnTeam, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 610, 180, 50));
+        btnTeam.setBorder(null);
+        menuPanel.add(btnTeam, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 660, 180, 50));
+
+        jLabel2.setFont(new java.awt.Font("Poppins", 0, 14)); // NOI18N
+        jLabel2.setForeground(new java.awt.Color(255, 255, 255));
+        jLabel2.setText("@2022 Integer Team");
+        menuPanel.add(jLabel2, new org.netbeans.lib.awtextra.AbsoluteConstraints(50, 740, -1, -1));
+
+        btnHome1.setBackground(new java.awt.Color(27, 156, 243));
+        btnHome1.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnHome1.setForeground(new java.awt.Color(255, 255, 255));
+        btnHome1.setText("Home");
+        btnHome1.setBorder(null);
+        btnHome1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHome1ActionPerformed(evt);
+            }
+        });
+        menuPanel.add(btnHome1, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 180, 180, 50));
 
         masterPanel.add(menuPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 310, 800));
 
         judulPanel.setBackground(new java.awt.Color(255, 255, 255));
 
-        btnLogout.setBackground(new java.awt.Color(239, 255, 255));
-        btnLogout.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
-        btnLogout.setForeground(new java.awt.Color(51, 102, 255));
-        btnLogout.setText("LOG OUT");
-        btnLogout.setOpaque(false);
+        jLabel5.setFont(new java.awt.Font("Poppins", 1, 24)); // NOI18N
+        jLabel5.setForeground(new java.awt.Color(27, 143, 227));
+        jLabel5.setText("Halo,");
+
+        jTextField1.setFont(new java.awt.Font("Poppins", 1, 24)); // NOI18N
+        jTextField1.setForeground(new java.awt.Color(27, 143, 227));
+        jTextField1.setText("Nama");
+        jTextField1.setBorder(null);
+
+        btnHome.setBackground(new java.awt.Color(255, 104, 129));
+        btnHome.setFont(new java.awt.Font("Poppins", 1, 18)); // NOI18N
+        btnHome.setForeground(new java.awt.Color(255, 255, 255));
+        btnHome.setText("Logout");
+        btnHome.setBorder(null);
+        btnHome.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                btnHomeActionPerformed(evt);
+            }
+        });
 
         javax.swing.GroupLayout judulPanelLayout = new javax.swing.GroupLayout(judulPanel);
         judulPanel.setLayout(judulPanelLayout);
         judulPanelLayout.setHorizontalGroup(
             judulPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, judulPanelLayout.createSequentialGroup()
-                .addContainerGap(698, Short.MAX_VALUE)
-                .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 150, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(42, 42, 42))
+                .addGap(42, 42, 42)
+                .addComponent(jLabel5)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED, 392, Short.MAX_VALUE)
+                .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(30, 30, 30))
         );
         judulPanelLayout.setVerticalGroup(
             judulPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, judulPanelLayout.createSequentialGroup()
-                .addContainerGap(31, Short.MAX_VALUE)
-                .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addGap(34, 34, 34))
+                .addContainerGap(28, Short.MAX_VALUE)
+                .addGroup(judulPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel5)
+                    .addComponent(jTextField1, javax.swing.GroupLayout.PREFERRED_SIZE, 45, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnHome, javax.swing.GroupLayout.PREFERRED_SIZE, 50, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(32, 32, 32))
         );
 
         masterPanel.add(judulPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 0, 890, 110));
 
         MainPanel.setBackground(new java.awt.Color(255, 255, 255));
         MainPanel.setLayout(new java.awt.CardLayout());
-        masterPanel.add(MainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(310, 110, 880, 630));
+        masterPanel.add(MainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(350, 110, 820, 630));
 
         getContentPane().add(masterPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1200, 800));
+
+        jMenu1.setBackground(new java.awt.Color(255, 255, 255));
+        jMenu1.setText("Info");
+        jMenuBar1.add(jMenu1);
+
+        jMenu2.setText("Keluar");
+        jMenuBar1.add(jMenu2);
+
+        setJMenuBar(jMenuBar1);
 
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnHomeActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHomeActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnHomeActionPerformed
+
+    private void btnHome1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnHome1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_btnHome1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -171,12 +245,17 @@ public class MainView extends javax.swing.JFrame {
     private javax.swing.JButton btnDaftarBuku;
     private javax.swing.JButton btnDaftarPinjam;
     private javax.swing.JButton btnHome;
-    private javax.swing.JButton btnLogout;
+    private javax.swing.JButton btnHome1;
     private javax.swing.JButton btnTeam;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel2;
     private javax.swing.JLabel jLabel3;
     private javax.swing.JLabel jLabel4;
+    private javax.swing.JLabel jLabel5;
+    private javax.swing.JMenu jMenu1;
+    private javax.swing.JMenu jMenu2;
+    private javax.swing.JMenuBar jMenuBar1;
+    private javax.swing.JTextField jTextField1;
     private javax.swing.JPanel judulPanel;
     private javax.swing.JPanel masterPanel;
     private javax.swing.JPanel menuPanel;

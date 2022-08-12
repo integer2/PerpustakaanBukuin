@@ -42,7 +42,6 @@ public class DaftarAkunView extends javax.swing.JFrame {
         jScrollPane1.setViewportView(jTextArea1);
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(830, 630));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         DaftarAkunPanel.setBackground(new java.awt.Color(255, 255, 255));
@@ -63,6 +62,11 @@ public class DaftarAkunView extends javax.swing.JFrame {
         TabelAkunPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         jTextField1.setText("search");
+        jTextField1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jTextField1ActionPerformed(evt);
+            }
+        });
         TabelAkunPanel.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 50));
 
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
@@ -89,6 +93,10 @@ public class DaftarAkunView extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jTextField1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jTextField1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jTextField1ActionPerformed
 
     /**
      * @param args the command line arguments
