@@ -5,7 +5,9 @@
  */
 package perpustakaanbukuin.apps.view;
 
+import javax.swing.JLabel;
 import javax.swing.JPanel;
+import perpustakaanbukuin.apps.controller.MenuAuthController;
 
 /**
  *
@@ -13,15 +15,29 @@ import javax.swing.JPanel;
  */
 public class AuthLoginView extends javax.swing.JFrame {
 
+    private MenuAuthController menuAuthController;
+    private AuthMainView authMainView;
     /**
      * Creates new form AuthMainView
      */
     public AuthLoginView() {
         initComponents();
     }
+    
+    public void setMenuAuthController(MenuAuthController authController) {
+        this.menuAuthController = authController;
+    }
+    
+    public void setAuthMainView(AuthMainView authMainView) {
+        this.authMainView = authMainView;
+    }
 
     public JPanel getMainPanel() {
         return mainPanel;
+    }
+
+    public JLabel getBtnHalamanRegistrasi() {
+        return btnHalamanRegistrasi;
     }
 
     /**
@@ -42,7 +58,7 @@ public class AuthLoginView extends javax.swing.JFrame {
         btnDaftar = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        btnMasuk = new javax.swing.JLabel();
+        btnHalamanRegistrasi = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -90,9 +106,14 @@ public class AuthLoginView extends javax.swing.JFrame {
         jLabel8.setText("Belum Punya Akun ?");
         jPanel1.add(jLabel8);
 
-        btnMasuk.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        btnMasuk.setText("Registrasi");
-        jPanel1.add(btnMasuk);
+        btnHalamanRegistrasi.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        btnHalamanRegistrasi.setText("Registrasi");
+        btnHalamanRegistrasi.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnHalamanRegistrasiMouseClicked(evt);
+            }
+        });
+        jPanel1.add(btnHalamanRegistrasi);
 
         mainPanel.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(196, 570, 210, 30));
 
@@ -101,6 +122,10 @@ public class AuthLoginView extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnHalamanRegistrasiMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnHalamanRegistrasiMouseClicked
+        menuAuthController.halamanRegister(authMainView);
+    }//GEN-LAST:event_btnHalamanRegistrasiMouseClicked
 
     /**
      * @param args the command line arguments
@@ -146,7 +171,7 @@ public class AuthLoginView extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDaftar;
-    private javax.swing.JLabel btnMasuk;
+    private javax.swing.JLabel btnHalamanRegistrasi;
     private javax.swing.JTextField inputEmail;
     private javax.swing.JTextField inputPassword;
     private javax.swing.JLabel jLabel1;

@@ -14,11 +14,11 @@ import perpustakaanbukuin.apps.controller.MenuAuthController;
  * @author IchsanN
  */
 public class AuthMainView extends javax.swing.JFrame {
-
+    
     MenuAuthController controller;
     AuthRegisterView registerView;
     AuthLoginView loginView;
-    
+
     /**
      * Creates new form AuthMainView
      */
@@ -26,6 +26,11 @@ public class AuthMainView extends javax.swing.JFrame {
         controller = new MenuAuthController();
         registerView = new AuthRegisterView();
         loginView = new AuthLoginView();
+        
+        registerView.setMenuAuthController(controller);
+        registerView.setAuthMainView(this);
+        loginView.setMenuAuthController(controller);
+        loginView.setAuthMainView(this);
         
         controller.setMainView(this);
         controller.setRegisterView(registerView);
@@ -35,13 +40,12 @@ public class AuthMainView extends javax.swing.JFrame {
         
         controller.halamanLogin(this);
         
-         setExtendedState(JFrame.MAXIMIZED_HORIZ);
-         setVisible(true);
-         setResizable(false);
-        
+        setExtendedState(JFrame.MAXIMIZED_HORIZ);
+        setVisible(true);
+        setResizable(false);
         
     }
-
+    
     public JPanel getMainPanel() {
         return mainPanel;
     }

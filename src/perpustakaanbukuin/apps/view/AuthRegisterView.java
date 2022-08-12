@@ -6,6 +6,7 @@
 package perpustakaanbukuin.apps.view;
 
 import javax.swing.JPanel;
+import perpustakaanbukuin.apps.controller.MenuAuthController;
 
 /**
  *
@@ -13,11 +14,22 @@ import javax.swing.JPanel;
  */
 public class AuthRegisterView extends javax.swing.JFrame {
 
+    private MenuAuthController menuAuthController;
+    private AuthMainView authMainView;
+    
     /**
      * Creates new form AuthMainView
      */
     public AuthRegisterView() {
         initComponents();
+    }
+
+    public void setMenuAuthController(MenuAuthController menuAuthController) {
+        this.menuAuthController = menuAuthController;
+    }
+
+    public void setAuthMainView(AuthMainView authMainView) {
+        this.authMainView = authMainView;
     }
 
     public JPanel getMainPanel() {
@@ -46,7 +58,7 @@ public class AuthRegisterView extends javax.swing.JFrame {
         btnDaftar = new javax.swing.JButton();
         jPanel1 = new javax.swing.JPanel();
         jLabel8 = new javax.swing.JLabel();
-        btnMasuk = new javax.swing.JLabel();
+        btnHalamanMasuk = new javax.swing.JLabel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
@@ -110,9 +122,14 @@ public class AuthRegisterView extends javax.swing.JFrame {
         jLabel8.setText("Sudah Punya Akun ?");
         jPanel1.add(jLabel8);
 
-        btnMasuk.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
-        btnMasuk.setText("Masuk");
-        jPanel1.add(btnMasuk);
+        btnHalamanMasuk.setFont(new java.awt.Font("Tahoma", 1, 14)); // NOI18N
+        btnHalamanMasuk.setText("Masuk");
+        btnHalamanMasuk.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnHalamanMasukMouseClicked(evt);
+            }
+        });
+        jPanel1.add(btnHalamanMasuk);
 
         mainPanel.add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(200, 780, 210, 30));
 
@@ -121,6 +138,10 @@ public class AuthRegisterView extends javax.swing.JFrame {
         pack();
         setLocationRelativeTo(null);
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnHalamanMasukMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnHalamanMasukMouseClicked
+        menuAuthController.halamanLogin(authMainView);
+    }//GEN-LAST:event_btnHalamanMasukMouseClicked
 
     /**
      * @param args the command line arguments
@@ -162,7 +183,7 @@ public class AuthRegisterView extends javax.swing.JFrame {
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDaftar;
-    private javax.swing.JLabel btnMasuk;
+    private javax.swing.JLabel btnHalamanMasuk;
     private javax.swing.JTextField inputConfirmPassword;
     private javax.swing.JTextField inputEmail;
     private javax.swing.JTextField inputNama;
