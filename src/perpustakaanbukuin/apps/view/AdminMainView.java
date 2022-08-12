@@ -20,6 +20,8 @@ public class AdminMainView extends javax.swing.JFrame {
     AdminKelolaBukuView kelolaBukuView;
     AdminPeminjamanView peminjamanView;
     AdminPenggunaView penggunaView;
+    AkunView akunView;
+    AboutView aboutView;
 
     /**
      * Creates new form MainView
@@ -30,11 +32,15 @@ public class AdminMainView extends javax.swing.JFrame {
         kelolaBukuView = new AdminKelolaBukuView();
         peminjamanView = new AdminPeminjamanView();
         penggunaView = new AdminPenggunaView();
+        akunView = new AkunView();
+        aboutView = new AboutView();
         
         controller.setDashboardView(dashboardView);
         controller.setKelolaBukuView(kelolaBukuView);
         controller.setPeminjamanView(peminjamanView);
         controller.setPenggunaView(penggunaView);
+        controller.setAkunView(akunView);
+        controller.setAboutView(aboutView);
         
         initComponents();
         
@@ -118,7 +124,7 @@ public class AdminMainView extends javax.swing.JFrame {
         btnDaftarBuku.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnDaftarBuku.setForeground(new java.awt.Color(255, 255, 255));
         btnDaftarBuku.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/daftar-pinjam.png"))); // NOI18N
-        btnDaftarBuku.setText("Daftar Buku");
+        btnDaftarBuku.setText("Kelola Buku");
         btnDaftarBuku.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnDaftarBuku.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnDaftarBuku.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -132,7 +138,7 @@ public class AdminMainView extends javax.swing.JFrame {
         btnDaftarPinjam.setFont(new java.awt.Font("Tahoma", 1, 18)); // NOI18N
         btnDaftarPinjam.setForeground(new java.awt.Color(255, 255, 255));
         btnDaftarPinjam.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/daftar-buku.png"))); // NOI18N
-        btnDaftarPinjam.setText("Daftar Pinjam");
+        btnDaftarPinjam.setText("Peminjaman");
         btnDaftarPinjam.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         btnDaftarPinjam.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
         btnDaftarPinjam.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -222,23 +228,23 @@ public class AdminMainView extends javax.swing.JFrame {
     }//GEN-LAST:event_btnHomeMouseClicked
 
     private void btnDaftarAkunMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDaftarAkunMouseClicked
-        controller.halamanPenggunaView(this);
+        controller.halamanPengguna(this);
     }//GEN-LAST:event_btnDaftarAkunMouseClicked
 
     private void btnDaftarBukuMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDaftarBukuMouseClicked
-        controller.halamanKelolaBuku(this);
+        controller.halamaKelolaBuku(this);
     }//GEN-LAST:event_btnDaftarBukuMouseClicked
 
     private void btnDaftarPinjamMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnDaftarPinjamMouseClicked
-        controller.halamanPeminjamanView(this);
+        controller.halamanPeminjaman(this);
     }//GEN-LAST:event_btnDaftarPinjamMouseClicked
 
     private void btnAkunMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAkunMouseClicked
-        
+        controller.halamanAkun(this);
     }//GEN-LAST:event_btnAkunMouseClicked
 
     private void btnAboutMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnAboutMouseClicked
-        // TODO add your handling code here:
+        controller.halamanAbout(this);
     }//GEN-LAST:event_btnAboutMouseClicked
 
     /**
