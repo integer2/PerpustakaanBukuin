@@ -34,31 +34,35 @@ public class DaftarPinjamView extends javax.swing.JFrame {
         jTextField1 = new javax.swing.JTextField();
         jScrollPane2 = new javax.swing.JScrollPane();
         jTable1 = new javax.swing.JTable();
+        jButton1 = new javax.swing.JButton();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-        setPreferredSize(new java.awt.Dimension(830, 630));
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         DaftarPinjamPanel.setBackground(new java.awt.Color(255, 255, 255));
         DaftarPinjamPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
         DaftarPinjamMainPanel.setBackground(new java.awt.Color(255, 255, 255));
-        DaftarPinjamMainPanel.setBorder(javax.swing.BorderFactory.createBevelBorder(javax.swing.border.BevelBorder.RAISED, new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255), new java.awt.Color(0, 102, 255)));
+        DaftarPinjamMainPanel.setBorder(javax.swing.BorderFactory.createLineBorder(new java.awt.Color(27, 143, 227), 2));
         DaftarPinjamMainPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jLabel1.setFont(new java.awt.Font("Tahoma", 1, 24)); // NOI18N
+        jLabel1.setFont(new java.awt.Font("Poppins", 1, 20)); // NOI18N
         jLabel1.setForeground(new java.awt.Color(0, 102, 255));
         jLabel1.setText("DAFTAR PINJAM");
-        DaftarPinjamMainPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(10, 10, 230, 70));
+        DaftarPinjamMainPanel.add(jLabel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(20, 20, 180, 30));
 
-        DaftarPinjamPanel.add(DaftarPinjamMainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 20, 750, 90));
+        DaftarPinjamPanel.add(DaftarPinjamMainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 40, 750, 70));
 
         TabelPinjamPanel.setBackground(new java.awt.Color(255, 255, 255));
         TabelPinjamPanel.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        jTextField1.setText("search");
+        jTextField1.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
+        jTextField1.setText("  search");
         TabelPinjamPanel.add(jTextField1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 220, 50));
 
+        jScrollPane2.setFont(new java.awt.Font("Poppins", 0, 16)); // NOI18N
+
+        jTable1.setFont(new java.awt.Font("Poppins", 0, 18)); // NOI18N
         jTable1.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
                 {null, null, null, null, null},
@@ -75,7 +79,17 @@ public class DaftarPinjamView extends javax.swing.JFrame {
         jTable1.setRowHeight(50);
         jScrollPane2.setViewportView(jTable1);
 
-        TabelPinjamPanel.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 70, 750, 250));
+        TabelPinjamPanel.add(jScrollPane2, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 80, 750, 250));
+
+        jButton1.setBackground(new java.awt.Color(255, 190, 100));
+        jButton1.setForeground(new java.awt.Color(255, 190, 100));
+        jButton1.setText("jButton1");
+        jButton1.addActionListener(new java.awt.event.ActionListener() {
+            public void actionPerformed(java.awt.event.ActionEvent evt) {
+                jButton1ActionPerformed(evt);
+            }
+        });
+        TabelPinjamPanel.add(jButton1, new org.netbeans.lib.awtextra.AbsoluteConstraints(650, 0, -1, 60));
 
         DaftarPinjamPanel.add(TabelPinjamPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(30, 140, 750, 320));
 
@@ -83,6 +97,10 @@ public class DaftarPinjamView extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void jButton1ActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_jButton1ActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_jButton1ActionPerformed
 
     /**
      * @param args the command line arguments
@@ -123,6 +141,7 @@ public class DaftarPinjamView extends javax.swing.JFrame {
     private javax.swing.JPanel DaftarPinjamMainPanel;
     private javax.swing.JPanel DaftarPinjamPanel;
     private javax.swing.JPanel TabelPinjamPanel;
+    private javax.swing.JButton jButton1;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JScrollPane jScrollPane2;
     private javax.swing.JTable jTable1;
