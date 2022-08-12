@@ -5,19 +5,20 @@
  */
 package perpustakaanbukuin.apps.main;
 
-import perpustakaanbukuin.apps.view.AdminMainView;
+import java.sql.SQLException;
+import perpustakaanbukuin.apps.database.BukuinDB;
+import perpustakaanbukuin.apps.entity.User;
+import perpustakaanbukuin.apps.exception.UserException;
+import perpustakaanbukuin.apps.service.UserDao;
 import perpustakaanbukuin.apps.view.AuthMainView;
-import perpustakaanbukuin.apps.view.CustomerMainView;
-
-
 
 /**
  *
  * @author ASUS
  */
 public class Main {
-    
-    public static void main(String[] args) {
+
+    public static void main(String[] args) throws UserException, SQLException {
         new AuthMainView();
     }
 }
