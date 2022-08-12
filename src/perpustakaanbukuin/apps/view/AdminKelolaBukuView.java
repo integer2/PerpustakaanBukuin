@@ -64,11 +64,9 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
         jPanel4.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(158, 158, 158), 1, true));
         jPanel4.setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
-        searchIcon.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
         searchIcon.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/cari.png"))); // NOI18N
         jPanel4.add(searchIcon, new org.netbeans.lib.awtextra.AbsoluteConstraints(9, 14, 16, 16));
 
-        inputCari.setFont(new java.awt.Font("Tahoma", 0, 16)); // NOI18N
         inputCari.setBorder(javax.swing.BorderFactory.createEmptyBorder(1, 1, 1, 1));
         jPanel4.add(inputCari, new org.netbeans.lib.awtextra.AbsoluteConstraints(33, 10, 770, -1));
 

@@ -34,10 +34,10 @@ public class CustomerMainView extends javax.swing.JFrame {
         btnDaftarAkun = new javax.swing.JButton();
         btnDaftarBuku = new javax.swing.JButton();
         btnAbout = new javax.swing.JButton();
+        MainPanel = new javax.swing.JPanel();
         judulPanel = new javax.swing.JPanel();
         btnLogout = new javax.swing.JButton();
         jLabel1 = new javax.swing.JLabel();
-        MainPanel = new javax.swing.JPanel();
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setTitle("Perpustakaan Bukuin");
@@ -101,6 +101,10 @@ public class CustomerMainView extends javax.swing.JFrame {
 
         masterPanel.add(menuPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 246, 800));
 
+        MainPanel.setBackground(new java.awt.Color(255, 255, 255));
+        MainPanel.setLayout(new java.awt.CardLayout());
+        masterPanel.add(MainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(246, 110, 954, 690));
+
         judulPanel.setBackground(new java.awt.Color(255, 255, 255));
 
         btnLogout.setBackground(new java.awt.Color(255, 104, 129));
@@ -119,7 +123,7 @@ public class CustomerMainView extends javax.swing.JFrame {
             judulPanelLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(javax.swing.GroupLayout.Alignment.TRAILING, judulPanelLayout.createSequentialGroup()
                 .addGap(25, 25, 25)
-                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 804, Short.MAX_VALUE)
+                .addComponent(jLabel1, javax.swing.GroupLayout.DEFAULT_SIZE, 803, Short.MAX_VALUE)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                 .addComponent(btnLogout, javax.swing.GroupLayout.PREFERRED_SIZE, 95, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addGap(25, 25, 25))
@@ -135,10 +139,6 @@ public class CustomerMainView extends javax.swing.JFrame {
         );
 
         masterPanel.add(judulPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(246, 0, 954, 110));
-
-        MainPanel.setBackground(new java.awt.Color(255, 255, 255));
-        MainPanel.setLayout(new java.awt.CardLayout());
-        masterPanel.add(MainPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(246, 110, 954, 690));
 
         getContentPane().add(masterPanel, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 1200, 800));
 
