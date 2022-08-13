@@ -13,6 +13,7 @@ import perpustakaanbukuin.apps.service.BukuDao;
 
 import java.sql.Connection;
 import java.sql.PreparedStatement;
+import java.sql.Statement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
 
@@ -21,32 +22,37 @@ import java.sql.SQLException;
  * @author IchsanN
  */
 public class BukuDaoImpl implements BukuDao {
-
+    
     private Connection connection;
-
+    
     private final String insertBuku = "CALL tambah_buku(?, ?, ?, ?, ?)";
     private final String updateBuku = "CALL update_buku(?, ?, ?, ?, ?, ?)";
     private final String deleteBuku = "CALL delete_buku(?)";
     private final String getBuku = "CALL get_buku(?)";
     private final String getAllBuku = "SELECT * FROM buku";
-
+    
     public BukuDaoImpl(Connection connection) {
         this.connection = connection;
     }
-
+    
     @Override
-
+    
     public void insertBuku(Buku buku) throws BukuException {
         PreparedStatement statement = null;
         try {
             connection.setAutoCommit(false);
-            statement = connection.prepareStatement(insertBuku);
+            statement = connection.prepareStatement(insertBuku, Statement.RETURN_GENERATED_KEYS);
             statement.setString(1, buku.getJudul());
             statement.setString(2, buku.getPenulis());
             statement.setString(3, buku.getPenerbit());
             statement.setString(4, buku.getTahun_terbit());
             statement.setString(5, buku.getKategoriid());
             statement.executeUpdate();
+            
+            ResultSet result = statement.getGeneratedKeys();
+            if (result.next()) {
+                buku.setId(result.getInt(1));
+            }
             connection.commit();
         } catch (SQLException e) {
             try {
@@ -70,7 +76,7 @@ public class BukuDaoImpl implements BukuDao {
             }
         }
     }
-
+    
     @Override
     public void updateBuku(Buku buku) throws BukuException {
         PreparedStatement statement = null;
@@ -107,7 +113,7 @@ public class BukuDaoImpl implements BukuDao {
             }
         }
     }
-
+    
     @Override
     public void deleteBuku(Integer id) throws BukuException {
         PreparedStatement statement = null;
@@ -139,7 +145,7 @@ public class BukuDaoImpl implements BukuDao {
             }
         }
     }
-
+    
     @Override
     public Buku getBuku(Integer id) throws BukuException {
         PreparedStatement statement = null;
@@ -171,7 +177,7 @@ public class BukuDaoImpl implements BukuDao {
             }
         }
     }
-
+    
     @Override
     public List<Buku> getAllBuku() throws BukuException {
         PreparedStatement statement = null;
@@ -202,5 +208,5 @@ public class BukuDaoImpl implements BukuDao {
             }
         }
     }
-
+    
 }

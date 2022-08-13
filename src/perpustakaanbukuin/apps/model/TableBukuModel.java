@@ -77,7 +77,7 @@ public class TableBukuModel extends AbstractTableModel {
         try {
             return listBuku.add(e);
         } finally {
-            this.fireTableRowsInserted(this.getRowCount() - 1, this.getRowCount() - 1);
+            this.fireTableRowsInserted(0, this.getRowCount() - 1);
         }
     }
 
@@ -99,5 +99,9 @@ public class TableBukuModel extends AbstractTableModel {
         } finally {
             this.fireTableRowsDeleted(i, i);
         }
+    }
+
+    public void set(Buku buku) {
+        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
     }
 }

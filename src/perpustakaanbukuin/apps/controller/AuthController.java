@@ -11,6 +11,7 @@ import javax.swing.JOptionPane;
 
 import perpustakaanbukuin.apps.database.BukuinDB;
 import perpustakaanbukuin.apps.entity.User;
+import perpustakaanbukuin.apps.exception.BukuException;
 import perpustakaanbukuin.apps.exception.KategoriBukuException;
 import perpustakaanbukuin.apps.exception.UserException;
 import perpustakaanbukuin.apps.model.UserModel;
@@ -42,7 +43,7 @@ public class AuthController {
         this.authMainView = mainView;
     }
 
-    public void login(AuthLoginView loginView) throws UserException, SQLException, KategoriBukuException {
+    public void login(AuthLoginView loginView) throws UserException, SQLException, KategoriBukuException, BukuException {
         String email = loginView.getInputEmail().getText();
         String password = loginView.getInputPassword().getText();
         // validasi email dan password

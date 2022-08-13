@@ -8,12 +8,19 @@ package perpustakaanbukuin.apps.view;
 import java.awt.Color;
 import java.awt.Font;
 import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
+import javax.swing.JOptionPane;
 import javax.swing.JPanel;
+import javax.swing.JTable;
 import javax.swing.border.Border;
 import perpustakaanbukuin.apps.controller.BukuController;
 import perpustakaanbukuin.apps.database.BukuinDB;
+import perpustakaanbukuin.apps.entity.Buku;
+import perpustakaanbukuin.apps.event.BukuListener;
 import perpustakaanbukuin.apps.exception.BukuException;
 import perpustakaanbukuin.apps.exception.KategoriBukuException;
+import perpustakaanbukuin.apps.model.BukuModel;
 import perpustakaanbukuin.apps.model.TableBukuModel;
 import perpustakaanbukuin.apps.service.BukuDao;
 import perpustakaanbukuin.apps.view.modal.TambahBukuView;
@@ -23,7 +30,7 @@ import perpustakaanbukuin.apps.view.modal.TambahBukuView;
  * @author Pauli Yudha Gultom
  */
 public class AdminKelolaBukuView extends javax.swing.JFrame {
-    
+
     private TambahBukuView tambahBukuView;
     private BukuController bukuController;
     private TableBukuModel tableBukuModel;
@@ -37,23 +44,31 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
     public AdminKelolaBukuView(BukuController bukuController) throws KategoriBukuException, SQLException, BukuException {
         this.bukuController = bukuController;
         tambahBukuView = new TambahBukuView(bukuController);
-        
+
         tableBukuModel = new TableBukuModel();
-        
+
         initComponents();
-        
+
         this.tableKelolaBuku.setModel(tableBukuModel);
         loadDatabase();
     }
-    
+
     public JPanel getMainPanel() {
         return mainPanel;
     }
-    
+
     public TambahBukuView getTambahBukuView() {
         return tambahBukuView;
     }
-    
+
+    public JTable getTableKelolaBuku() {
+        return tableKelolaBuku;
+    }
+
+    public TableBukuModel getTableBukuModel() {
+        return tableBukuModel;
+    }
+
     public void loadDatabase() throws SQLException, BukuException {
         BukuDao dao = BukuinDB.getBukuDao();
         this.tableBukuModel.setListBuku(dao.getAllBuku());
@@ -106,6 +121,11 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
         refreshButton.setBackground(new java.awt.Color(255, 190, 100));
         refreshButton.setIcon(new javax.swing.ImageIcon(getClass().getResource("/perpustakaanbukuin/apps/asset/refresh.png"))); // NOI18N
         refreshButton.setBorder(null);
+        refreshButton.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                refreshButtonMouseClicked(evt);
+            }
+        });
         jPanel3.add(refreshButton, new org.netbeans.lib.awtextra.AbsoluteConstraints(840, 0, 54, 44));
 
         jScrollPane3.setBackground(new java.awt.Color(255, 255, 255));
@@ -187,6 +207,14 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
         tambahBukuView.setVisible(true);
     }//GEN-LAST:event_btnTambahBukuMouseClicked
 
+    private void refreshButtonMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_refreshButtonMouseClicked
+        try {
+            loadDatabase();
+        } catch (SQLException | BukuException ex) {
+            JOptionPane.showMessageDialog(this, ex.getMessage());
+        }
+    }//GEN-LAST:event_refreshButtonMouseClicked
+
     /**
      * @param args the command line arguments
      */
@@ -233,4 +261,5 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
     private javax.swing.JLabel searchIcon;
     private javax.swing.JTable tableKelolaBuku;
     // End of variables declaration//GEN-END:variables
+
 }
