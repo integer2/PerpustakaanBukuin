@@ -16,7 +16,7 @@ import perpustakaanbukuin.apps.service.UserDao;
  * @author IchsanN
  */
 public class UserModel {
-
+    
     private Integer uid;
     private Integer role_id;
     private String nama;
@@ -94,6 +94,16 @@ public class UserModel {
         user.setEmail(email);
         user.setPassword(password);
         dao.insertUser(user);
+    }
+    
+    public void update() throws UserException, SQLException {
+        UserDao dao = BukuinDB.getUserDao();
+        User user = new User();
+        user.setUid(uid);
+        user.setNama(nama);
+        user.setPassword(password);
+        user.setEmail(email);
+        dao.updateUser(user);
     }
     
     public void logout() {

@@ -48,7 +48,7 @@ public class AdminMainView extends javax.swing.JFrame implements BukuListener {
         kelolaBukuView = new AdminKelolaBukuView(bukuController);
         peminjamanView = new AdminPeminjamanView();
         penggunaView = new AdminPenggunaView();
-        akunView = new AkunView();
+        akunView = new AkunView(authController);
         aboutView = new AboutView();
 
         controller.setDashboardView(dashboardView);

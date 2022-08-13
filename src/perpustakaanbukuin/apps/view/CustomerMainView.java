@@ -11,6 +11,7 @@ import javax.swing.JPanel;
 import perpustakaanbukuin.apps.controller.AuthController;
 import perpustakaanbukuin.apps.controller.MenuCustomerController;
 import perpustakaanbukuin.apps.exception.BukuException;
+import perpustakaanbukuin.apps.exception.PeminjamanException;
 import perpustakaanbukuin.apps.model.UserModel;
 
 /**
@@ -27,13 +28,13 @@ public class CustomerMainView extends javax.swing.JFrame {
 
     private AuthController authController;
 
-    public CustomerMainView(AuthController authController) throws BukuException, SQLException {
+    public CustomerMainView(AuthController authController) throws BukuException, SQLException, PeminjamanException {
         this.authController = authController;
 
         controller = new MenuCustomerController();
         katalogBukuView = new CustomerKatalogBukuView(authController);
         pustakaSayaView = new CustomerPustakaSayaView(authController);
-        akunView = new AkunView();
+        akunView = new AkunView(authController);
         aboutView = new AboutView();
 
         controller.setKatalogBukuView(katalogBukuView);
