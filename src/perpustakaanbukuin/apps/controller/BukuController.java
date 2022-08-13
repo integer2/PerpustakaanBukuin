@@ -10,6 +10,7 @@ import javax.swing.JOptionPane;
 import perpustakaanbukuin.apps.model.BukuModel;
 import perpustakaanbukuin.apps.view.AdminMainView;
 import perpustakaanbukuin.apps.view.modal.TambahBukuView;
+import perpustakaanbukuin.apps.view.modal.UpdateBukuView;
 
 /**
  *
@@ -36,7 +37,7 @@ public class BukuController {
 
         String[] kategori = kategoriid.split(" - ");
         String kategori_id = kategori[0];
-        
+
         // validasi inputan
         if (judul.isEmpty() || penulis.isEmpty() || penerbit.isEmpty() || tahun_terbit.isEmpty() || kategori_id.isEmpty()) {
             JOptionPane.showMessageDialog(tambahBukuView, "Harap isi semua field");
@@ -54,11 +55,39 @@ public class BukuController {
                 JOptionPane.showMessageDialog(tambahBukuView, e.getMessage());
             }
         }
-        
+
     }
 
-    public void updateBuku(AdminMainView mainView) {
+    public void updateBuku(UpdateBukuView updateBukuView) {
+        String id = updateBukuView.getInputID().getText();
+        String judul = updateBukuView.getInputJudul().getText();
+        String penulis = updateBukuView.getInputPenulis().getText();
+        String penerbit = updateBukuView.getInputPenerbit().getText();
+        String tahun_terbit = updateBukuView.getInputTahunTerbit().getText();
+        String kategoriid = updateBukuView.getSelectKategori().getItemAt(updateBukuView.getSelectKategori().getSelectedIndex());
 
+        String[] kategori = kategoriid.split(" - ");
+        String kategori_id = kategori[0];
+
+        // validasi inputan
+        if (id.isEmpty() || judul.isEmpty() || penulis.isEmpty() || penerbit.isEmpty() || tahun_terbit.isEmpty() || kategori_id.isEmpty()) {
+            JOptionPane.showMessageDialog(updateBukuView, "Harap isi semua field");
+        } else {
+            bukuModel.setId(Integer.parseInt(id));
+            bukuModel.setJudul(judul);
+            bukuModel.setPenulis(penulis);
+            bukuModel.setPenerbit(penerbit);
+            bukuModel.setTahun_terbit(tahun_terbit);
+            bukuModel.setKategoriid(kategori_id);
+            try {
+                bukuModel.updateBuku();
+                JOptionPane.showMessageDialog(updateBukuView, "Data Buku Berhasil Diupdate");
+                updateBukuView.resetForm();
+                updateBukuView.setVisible(false);
+            } catch (Exception e) {
+                JOptionPane.showMessageDialog(updateBukuView, e.getMessage());
+            }
+        }
     }
 
     public void deleteBuku(AdminMainView mainView) {

@@ -89,7 +89,11 @@ public class TableBukuModel extends AbstractTableModel {
         try {
             return listBuku.set(i, e);
         } finally {
-            this.fireTableRowsUpdated(i, i);
+            try {
+                this.fireTableRowsUpdated(i, i);
+            } catch (Exception ex) {
+                System.out.println(ex);
+            }
         }
     }
 
