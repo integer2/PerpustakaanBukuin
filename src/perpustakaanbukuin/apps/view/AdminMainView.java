@@ -53,6 +53,30 @@ public class AdminMainView extends javax.swing.JFrame {
         setVisible(true);
         setResizable(false);
     }
+
+    public AdminDashboardView getDashboardView() {
+        return dashboardView;
+    }
+
+    public AdminKelolaBukuView getKelolaBukuView() {
+        return kelolaBukuView;
+    }
+
+    public AdminPeminjamanView getPeminjamanView() {
+        return peminjamanView;
+    }
+
+    public AdminPenggunaView getPenggunaView() {
+        return penggunaView;
+    }
+
+    public AkunView getAkunView() {
+        return akunView;
+    }
+
+    public AboutView getAboutView() {
+        return aboutView;
+    }
     
     public JPanel getMainPanel() {
         return mainPanel;

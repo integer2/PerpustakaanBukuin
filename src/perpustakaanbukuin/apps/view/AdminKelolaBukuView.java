@@ -9,17 +9,21 @@ import java.awt.Color;
 import java.awt.Font;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
+import perpustakaanbukuin.apps.view.modal.TambahBukuView;
 
 /**
  *
  * @author Pauli Yudha Gultom
  */
 public class AdminKelolaBukuView extends javax.swing.JFrame {
+    
+    private TambahBukuView tambahBukuView;
 
     /**
      * Creates new form AdminDashboardView
      */
     public AdminKelolaBukuView() {
+        tambahBukuView = new TambahBukuView();
         initComponents();
     }
 
@@ -52,6 +56,7 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
 
         setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
         setPreferredSize(new java.awt.Dimension(954, 690));
+        setResizable(false);
         getContentPane().setLayout(new java.awt.CardLayout());
 
         mainPanel.setBackground(new java.awt.Color(255, 255, 255));
@@ -126,6 +131,11 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
         btnTambahBuku.setForeground(new java.awt.Color(255, 255, 255));
         btnTambahBuku.setText("Tambah Buku");
         btnTambahBuku.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(27, 143, 227), 1, true));
+        btnTambahBuku.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnTambahBukuMouseClicked(evt);
+            }
+        });
         mainPanel.add(btnTambahBuku, new org.netbeans.lib.awtextra.AbsoluteConstraints(450, 110, 140, 40));
 
         btnUpdateBuku.setBackground(new java.awt.Color(72, 220, 191));
@@ -146,6 +156,10 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
 
         pack();
     }// </editor-fold>//GEN-END:initComponents
+
+    private void btnTambahBukuMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnTambahBukuMouseClicked
+        tambahBukuView.setVisible(true);
+    }//GEN-LAST:event_btnTambahBukuMouseClicked
 
     /**
      * @param args the command line arguments

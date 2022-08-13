@@ -19,7 +19,7 @@ import java.sql.SQLException;
  */
 public class DataCounterDaoImpl implements DataCounterDao {
 
-    Connection connection;
+    private Connection connection;
 
     private final String getDataCounter = "SELECT * FROM view_data_counter";
 
