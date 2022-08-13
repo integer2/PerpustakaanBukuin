@@ -14,7 +14,10 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.sql.Statement;
 import java.util.ArrayList;
+import java.util.Date;
+import perpustakaanbukuin.apps.entity.Buku;
 import perpustakaanbukuin.apps.entity.DetailPeminjaman;
 
 /**
@@ -27,6 +30,9 @@ public class PeminjamanDaoImpl implements PeminjamanDao {
 
     private final String getAllDataPeminjaman = "SELECT * FROM peminjaman";
     private final String getAllDetailPeminjaman = "SELECT * FROM view_detail_peminjaman";
+
+    private final String insertPeminjaman = "INSERT INTO peminjaman (uid, status, tanggal_berakhir) VALUES (?, ?, ?)";
+    private final String insertDetailPeminjaman = "INSERT INTO detail_peminjaman (kode_buku, no_peminjaman) VALUES (?, ?)";
 
     public PeminjamanDaoImpl(Connection connection) {
         this.connection = connection;
@@ -86,6 +92,67 @@ public class PeminjamanDaoImpl implements PeminjamanDao {
             if (statement != null) {
                 try {
                     statement.close();
+                } catch (SQLException e) {
+                    throw new PeminjamanException(e.getMessage());
+                }
+            }
+        }
+    }
+
+    @Override
+    public void pinjamBuku(List<Buku> buku, Integer uid) throws PeminjamanException {
+        PreparedStatement statement1 = null;
+        PreparedStatement statement2 = null;
+        Date date = new Date();
+        try {
+            connection.setAutoCommit(false);
+            statement1 = connection.prepareStatement(insertPeminjaman, Statement.RETURN_GENERATED_KEYS);
+            statement1.setInt(1, uid);
+            statement1.setString(2, "Dipinjam");
+            java.util.Calendar c = java.util.Calendar.getInstance();
+            c.add(java.util.Calendar.DATE, 7);
+            java.util.Date d = c.getTime();
+            java.sql.Date date1 = new java.sql.Date(d.getTime());
+            statement1.setDate(3, date1);
+            statement1.executeUpdate();
+
+            int noPeminjaman = 0;
+            ResultSet result = statement1.getGeneratedKeys();
+            if (result.next()) {
+                noPeminjaman = result.getInt(1);
+            }
+
+            for (int i = 0; i < buku.size(); i++) {
+                statement2 = connection.prepareStatement(insertDetailPeminjaman);
+                statement2.setLong(1, noPeminjaman);
+                statement2.setInt(2, buku.get(i).getId());
+                statement2.executeUpdate();
+            }
+            
+            connection.commit();
+        } catch (SQLException e) {
+            try {
+                connection.rollback();
+            } catch (SQLException ex) {
+                throw new PeminjamanException(ex.getMessage());
+            }
+            throw new PeminjamanException(e.getMessage());
+        } finally {
+            try {
+                connection.setAutoCommit(true);
+            } catch (SQLException ex) {
+                throw new PeminjamanException(ex.getMessage());
+            }
+            if (statement1 != null) {
+                try {
+                    statement1.close();
+                } catch (SQLException e) {
+                    throw new PeminjamanException(e.getMessage());
+                }
+            }
+            if (statement2 != null) {
+                try {
+                    statement2.close();
                 } catch (SQLException e) {
                     throw new PeminjamanException(e.getMessage());
                 }

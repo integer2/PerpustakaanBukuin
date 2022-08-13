@@ -15,6 +15,9 @@ import javax.swing.JPanel;
 import javax.swing.JTextField;
 import perpustakaanbukuin.apps.controller.MenuAuthController;
 import perpustakaanbukuin.apps.controller.AuthController;
+import perpustakaanbukuin.apps.exception.BukuException;
+import perpustakaanbukuin.apps.exception.KategoriBukuException;
+import perpustakaanbukuin.apps.exception.PeminjamanException;
 import perpustakaanbukuin.apps.exception.UserException;
 
 /**
@@ -159,6 +162,8 @@ public class AuthLoginView extends javax.swing.JFrame {
             authController.login(this);
         } catch (UserException | SQLException ex) {
             JOptionPane.showMessageDialog(this, ex.getMessage());
+        } catch (KategoriBukuException | BukuException | PeminjamanException ex) {
+            Logger.getLogger(AuthLoginView.class.getName()).log(Level.SEVERE, null, ex);
         }
     }//GEN-LAST:event_btnDaftarMouseClicked
 

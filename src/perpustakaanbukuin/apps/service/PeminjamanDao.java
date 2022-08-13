@@ -8,6 +8,7 @@ package perpustakaanbukuin.apps.service;
 import java.util.List;
 import perpustakaanbukuin.apps.entity.DetailPeminjaman;
 import perpustakaanbukuin.apps.entity.Peminjaman;
+import perpustakaanbukuin.apps.entity.Buku;
 import perpustakaanbukuin.apps.exception.PeminjamanException;
 
 /**
@@ -15,6 +16,10 @@ import perpustakaanbukuin.apps.exception.PeminjamanException;
  * @author IchsanN
  */
 public interface PeminjamanDao {
+
     public List<Peminjaman> getAllDataPeminjaman() throws PeminjamanException;
+
     public List<DetailPeminjaman> getAllDetailPeminjaman() throws PeminjamanException;
+
+    public void pinjamBuku(List<Buku> buku, Integer uid) throws PeminjamanException;
 }

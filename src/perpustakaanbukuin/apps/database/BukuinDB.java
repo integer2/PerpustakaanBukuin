@@ -5,7 +5,7 @@
  */
 package perpustakaanbukuin.apps.database;
 
-import com.mysql.jdbc.jdbc2.optional.MysqlDataSource;
+import java.sql.DriverManager;
 import java.sql.Connection;
 import java.sql.SQLException;
 import perpustakaanbukuin.apps.impl.BukuDaoImpl;
@@ -35,14 +35,7 @@ public class BukuinDB {
     public static Connection getConnection() throws SQLException {
 
         if (connection == null) {
-
-            MysqlDataSource dataSource = new MysqlDataSource();
-
-            dataSource.setURL("jdbc:mysql://localhost:3306/bukuin_db");
-            dataSource.setUser("root");
-            dataSource.setPassword("");
-
-            connection = (Connection) dataSource.getConnection();
+            connection = DriverManager.getConnection("jdbc:mysql://localhost:3306/bukuin_db", "root", "");
         }
         return connection;
     }
