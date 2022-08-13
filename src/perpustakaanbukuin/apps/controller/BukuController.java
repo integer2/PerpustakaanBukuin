@@ -5,9 +5,14 @@
  */
 package perpustakaanbukuin.apps.controller;
 
+import java.sql.SQLException;
+import java.util.logging.Level;
+import java.util.logging.Logger;
 import javax.swing.JOptionPane;
+import perpustakaanbukuin.apps.exception.BukuException;
 
 import perpustakaanbukuin.apps.model.BukuModel;
+import perpustakaanbukuin.apps.view.AdminKelolaBukuView;
 import perpustakaanbukuin.apps.view.AdminMainView;
 import perpustakaanbukuin.apps.view.modal.TambahBukuView;
 import perpustakaanbukuin.apps.view.modal.UpdateBukuView;
@@ -90,7 +95,26 @@ public class BukuController {
         }
     }
 
-    public void deleteBuku(AdminMainView mainView) {
+    public void deleteBuku(AdminKelolaBukuView view) {
+        if (view.getTableKelolaBuku().getSelectedRowCount() == 0) {
+            JOptionPane.showMessageDialog(view, "Pilih data yang akan diupdate");
+        } else {
+            if (view.getTableKelolaBuku().getSelectedRowCount() > 1) {
+                JOptionPane.showMessageDialog(view, "Pilih hanya satu data yang akan diupdate");
+            } else {
+                Integer id = view.getTableBukuModel().get(view.getTableKelolaBuku().getSelectedRow()).getId();
+                int value = JOptionPane.showConfirmDialog(view, "Apakah anda ingin menghapus data ini?");
+                if (value == JOptionPane.OK_OPTION) {
+                    bukuModel.setId(id);
+                    try {
+                        bukuModel.deleteBuku();
+                        JOptionPane.showMessageDialog(view, "Data Buku Berhasil Dihapus");
+                    } catch (BukuException | SQLException ex) {
+                        JOptionPane.showMessageDialog(view, ex.getMessage());
+                    }
+                }
+            }
+        }
 
     }
 }

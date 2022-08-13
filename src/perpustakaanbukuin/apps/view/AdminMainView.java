@@ -329,6 +329,7 @@ public class AdminMainView extends javax.swing.JFrame implements BukuListener {
 
     @Override
     public void onDelete() {
-        throw new UnsupportedOperationException("Not supported yet."); //To change body of generated methods, choose Tools | Templates.
+        int index = kelolaBukuView.getTableKelolaBuku().getSelectedRow();
+        kelolaBukuView.getTableBukuModel().remove(index);
     }
 }

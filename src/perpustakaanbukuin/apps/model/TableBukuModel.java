@@ -101,7 +101,11 @@ public class TableBukuModel extends AbstractTableModel {
         try {
             return listBuku.remove(i);
         } finally {
-            this.fireTableRowsDeleted(i, i);
+            try {
+                this.fireTableRowsDeleted(0, this.getRowCount() - 1);
+            } catch (Exception ex) {
+                System.out.println(ex.getMessage());
+            }
         }
     }
 
