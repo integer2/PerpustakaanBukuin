@@ -7,6 +7,9 @@ package perpustakaanbukuin.apps.view.modal;
 
 import java.sql.SQLException;
 import javax.swing.ComboBoxModel;
+import javax.swing.JComboBox;
+import javax.swing.JTextField;
+import perpustakaanbukuin.apps.controller.BukuController;
 import perpustakaanbukuin.apps.database.BukuinDB;
 import perpustakaanbukuin.apps.entity.KategoriBuku;
 import perpustakaanbukuin.apps.exception.KategoriBukuException;
@@ -18,18 +21,44 @@ import perpustakaanbukuin.apps.service.KategoriBukuDao;
  */
 public class TambahBukuView extends javax.swing.JFrame {
     KategoriBukuDao kategoriBukuDao;
+    BukuController bukuController;
 
-    /**
-     * Creates new form BukuTambah
-     * @throws perpustakaanbukuin.apps.exception.KategoriBukuException
-     */
-    public TambahBukuView() throws KategoriBukuException, SQLException {
+    public TambahBukuView(BukuController bukuController) throws KategoriBukuException, SQLException {
+        this.bukuController = bukuController;
         kategoriBukuDao = BukuinDB.getKategoriBukuDao();
         initComponents();
         
         kategoriBukuDao.getAllKategori().forEach(kategori -> {
             selectKategori.addItem(kategori.toString());
         });
+    }
+
+    public JTextField getInputJudul() {
+        return inputJudul;
+    }
+
+    public JTextField getInputPenerbit() {
+        return inputPenerbit;
+    }
+
+    public JTextField getInputPenulis() {
+        return inputPenulis;
+    }
+
+    public JTextField getInputTahunTerbit() {
+        return inputTahunTerbit;
+    }
+
+    public JComboBox<String> getSelectKategori() {
+        return selectKategori;
+    }
+    
+    public void resetForm() {
+        inputJudul.setText("");
+        inputPenerbit.setText("");
+        inputPenulis.setText("");
+        inputTahunTerbit.setText("");
+        selectKategori.setSelectedIndex(0);
     }
 
     /**
@@ -56,7 +85,6 @@ public class TambahBukuView extends javax.swing.JFrame {
 
         setTitle("Tambah Buku");
         setAlwaysOnTop(true);
-        setPreferredSize(new java.awt.Dimension(600, 700));
         setResizable(false);
         getContentPane().setLayout(new org.netbeans.lib.awtextra.AbsoluteLayout());
 
@@ -120,6 +148,11 @@ public class TambahBukuView extends javax.swing.JFrame {
         btnSimpan.setForeground(new java.awt.Color(255, 255, 255));
         btnSimpan.setText("Simpan");
         btnSimpan.setBorder(new javax.swing.border.LineBorder(new java.awt.Color(27, 143, 227), 1, true));
+        btnSimpan.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                btnSimpanMouseClicked(evt);
+            }
+        });
         jPanel1.add(btnSimpan, new org.netbeans.lib.awtextra.AbsoluteConstraints(457, 507, 103, 44));
 
         getContentPane().add(jPanel1, new org.netbeans.lib.awtextra.AbsoluteConstraints(0, 0, 600, 700));
@@ -129,8 +162,13 @@ public class TambahBukuView extends javax.swing.JFrame {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnBatalMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnBatalMouseClicked
+        resetForm();
         this.setVisible(false);
     }//GEN-LAST:event_btnBatalMouseClicked
+
+    private void btnSimpanMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_btnSimpanMouseClicked
+        this.bukuController.insertBuku(this);
+    }//GEN-LAST:event_btnSimpanMouseClicked
 
     /**
      * @param args the command line arguments

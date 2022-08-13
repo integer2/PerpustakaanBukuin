@@ -17,12 +17,12 @@ import perpustakaanbukuin.apps.service.BukuDao;
  * @author IchsanN
  */
 public class BukuModel {
-  private Integer id;
-  private String kategoriid;
-  private String judul;
-  private String penulis;
-  private String penerbit;
-  private String tahun_terbit;
+  private Integer id = 0;
+  private String kategoriid = "";
+  private String judul = "";
+  private String penulis = "";
+  private String penerbit = "";
+  private String tahun_terbit = "";
 
   private BukuListener listener;
 
@@ -141,5 +141,14 @@ public class BukuModel {
   public Buku getBuku() throws SQLException, BukuException {
     BukuDao dao = BukuinDB.getBukuDao();
     return dao.getBuku(this.id);
+  }
+
+  public void resetBuku() {
+    this.id = 0;
+    this.kategoriid = "";
+    this.judul = "";
+    this.penulis = "";
+    this.penerbit = "";
+    this.tahun_terbit = "";
   }
 }

@@ -7,8 +7,11 @@ package perpustakaanbukuin.apps.view;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.sql.SQLException;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
+import perpustakaanbukuin.apps.controller.BukuController;
+import perpustakaanbukuin.apps.exception.KategoriBukuException;
 import perpustakaanbukuin.apps.view.modal.TambahBukuView;
 
 /**
@@ -18,17 +21,25 @@ import perpustakaanbukuin.apps.view.modal.TambahBukuView;
 public class AdminKelolaBukuView extends javax.swing.JFrame {
     
     private TambahBukuView tambahBukuView;
+    private BukuController bukuController;
 
     /**
      * Creates new form AdminDashboardView
+     * @throws perpustakaanbukuin.apps.exception.KategoriBukuException
+     * @throws java.sql.SQLException
      */
-    public AdminKelolaBukuView() {
-        tambahBukuView = new TambahBukuView();
+    public AdminKelolaBukuView(BukuController bukuController) throws KategoriBukuException, SQLException {
+        this.bukuController = bukuController;
+        tambahBukuView = new TambahBukuView(bukuController);
         initComponents();
     }
 
     public JPanel getMainPanel() {
         return mainPanel;
+    }
+
+    public TambahBukuView getTambahBukuView() {
+        return tambahBukuView;
     }
 
     /**
@@ -190,13 +201,6 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
         //</editor-fold>
         //</editor-fold>
         //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new AdminKelolaBukuView().setVisible(true);
-            }
-        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

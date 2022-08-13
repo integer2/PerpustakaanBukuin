@@ -5,17 +5,21 @@
  */
 package perpustakaanbukuin.apps.view;
 
+import java.sql.SQLException;
 import javax.swing.JFrame;
 import javax.swing.JPanel;
 import perpustakaanbukuin.apps.controller.AuthController;
+import perpustakaanbukuin.apps.controller.BukuController;
 import perpustakaanbukuin.apps.controller.MenuAdminController;
+import perpustakaanbukuin.apps.exception.KategoriBukuException;
+import perpustakaanbukuin.apps.model.BukuModel;
 
 /**
  *
  * @author Pauli Yudha Gultom
  */
 public class AdminMainView extends javax.swing.JFrame {
-    
+
     MenuAdminController controller;
     AdminDashboardView dashboardView;
     AdminKelolaBukuView kelolaBukuView;
@@ -24,31 +28,36 @@ public class AdminMainView extends javax.swing.JFrame {
     AkunView akunView;
     AboutView aboutView;
     AuthController authController;
-    
-    public AdminMainView(AuthController authController) {
+    BukuController bukuController;
+    BukuModel bukuModel;
+
+    public AdminMainView(AuthController authController) throws KategoriBukuException, SQLException {
         this.authController = authController;
-        
+        bukuController = new BukuController();
+        bukuModel = new BukuModel();
+        bukuController.setBukuModel(bukuModel);
+
         controller = new MenuAdminController();
         dashboardView = new AdminDashboardView();
-        kelolaBukuView = new AdminKelolaBukuView();
+        kelolaBukuView = new AdminKelolaBukuView(bukuController);
         peminjamanView = new AdminPeminjamanView();
         penggunaView = new AdminPenggunaView();
         akunView = new AkunView();
         aboutView = new AboutView();
-        
+
         controller.setDashboardView(dashboardView);
         controller.setKelolaBukuView(kelolaBukuView);
         controller.setPeminjamanView(peminjamanView);
         controller.setPenggunaView(penggunaView);
         controller.setAkunView(akunView);
         controller.setAboutView(aboutView);
-        
+
         initComponents();
-        
+
         controller.halamanDashboard(this);
-        
+
         textHello.setText("Hello, " + authController.getUserModel().getNama());
-        
+
         setExtendedState(JFrame.MAXIMIZED_HORIZ);
         setVisible(true);
         setResizable(false);
@@ -77,7 +86,7 @@ public class AdminMainView extends javax.swing.JFrame {
     public AboutView getAboutView() {
         return aboutView;
     }
-    
+
     public JPanel getMainPanel() {
         return mainPanel;
     }
