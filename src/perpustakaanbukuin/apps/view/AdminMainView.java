@@ -15,6 +15,7 @@ import perpustakaanbukuin.apps.entity.Buku;
 import perpustakaanbukuin.apps.event.BukuListener;
 import perpustakaanbukuin.apps.exception.BukuException;
 import perpustakaanbukuin.apps.exception.KategoriBukuException;
+import perpustakaanbukuin.apps.exception.UserException;
 import perpustakaanbukuin.apps.model.BukuModel;
 
 /**
@@ -34,7 +35,7 @@ public class AdminMainView extends javax.swing.JFrame implements BukuListener {
     BukuController bukuController;
     BukuModel bukuModel;
 
-    public AdminMainView(AuthController authController) throws KategoriBukuException, SQLException, BukuException {
+    public AdminMainView(AuthController authController) throws KategoriBukuException, SQLException, BukuException, UserException {
         this.authController = authController;
         bukuController = new BukuController();
         bukuModel = new BukuModel();

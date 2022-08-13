@@ -14,6 +14,7 @@ import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
 import java.sql.SQLException;
+import java.util.ArrayList;
 
 /**
  *
@@ -28,7 +29,7 @@ public class UserDaoImpl implements UserDao {
     private final String deleteUser = "CALL delete_user(?)";
     private final String getUser = "CALL get_user(?)";
     private final String geteUserEmailPassword = "CALL get_user_EmailPassword(?, ?)";
-    private final String getAllUser = "SELECT * FROM user";
+    private final String getAllUser = "SELECT * FROM user WHERE roleid = 3";
 
     public UserDaoImpl(Connection connection) {
         this.connection = connection;
@@ -211,8 +212,17 @@ public class UserDaoImpl implements UserDao {
         try {
             statement = connection.prepareStatement(getAllUser);
             ResultSet resultSet = statement.executeQuery();
-
-            return null;
+            List<User> listUsers = new ArrayList<>();
+            while(resultSet.next()) {
+                User user = new User();
+                user.setUid(resultSet.getInt("uid"));
+                user.setNama(resultSet.getString("nama"));
+                user.setRole_id(resultSet.getInt("roleid"));
+                user.setEmail(resultSet.getString("email"));
+                user.setTanggal_dibuat(resultSet.getString("tanggal_dibuat"));
+                listUsers.add(user);
+            }
+            return listUsers;
 
         } catch (SQLException e) {
             throw new UserException(e.getMessage());

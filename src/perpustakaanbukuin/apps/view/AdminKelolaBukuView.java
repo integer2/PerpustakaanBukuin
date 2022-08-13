@@ -37,12 +37,6 @@ public class AdminKelolaBukuView extends javax.swing.JFrame {
     private BukuController bukuController;
     private TableBukuModel tableBukuModel;
 
-    /**
-     * Creates new form AdminDashboardView
-     *
-     * @throws perpustakaanbukuin.apps.exception.KategoriBukuException
-     * @throws java.sql.SQLException
-     */
     public AdminKelolaBukuView(BukuController bukuController)
             throws KategoriBukuException, SQLException, BukuException {
         this.bukuController = bukuController;
