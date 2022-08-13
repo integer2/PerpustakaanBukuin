@@ -110,7 +110,7 @@ public class AboutView extends javax.swing.JFrame {
 
         jLabel9.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel9.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel9.setText("Risspan Panji P");
+        jLabel9.setText("Rissopan P. P. (UI + VIEW)");
         jLabel9.setPreferredSize(new java.awt.Dimension(200, 19));
         jPanel4.add(jLabel9);
 
@@ -139,7 +139,7 @@ public class AboutView extends javax.swing.JFrame {
 
         jLabel3.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel3.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel3.setText("Ichsan Nulmuhlis");
+        jLabel3.setText("Ichsan N. (FINISHING)");
         jLabel3.setPreferredSize(new java.awt.Dimension(200, 19));
         jPanel1.add(jLabel3);
 
@@ -157,7 +157,7 @@ public class AboutView extends javax.swing.JFrame {
 
         jLabel6.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel6.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel6.setText("M Rio Erlangga");
+        jLabel6.setText("M Rio Erlangga (Video)");
         jLabel6.setPreferredSize(new java.awt.Dimension(200, 19));
         jPanel3.add(jLabel6);
 
@@ -175,7 +175,7 @@ public class AboutView extends javax.swing.JFrame {
 
         jLabel12.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel12.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel12.setText("Ilham Akbar Mubarak");
+        jLabel12.setText("Ilham Akbar M");
         jLabel12.setPreferredSize(new java.awt.Dimension(200, 19));
         jPanel5.add(jLabel12);
 
@@ -193,7 +193,7 @@ public class AboutView extends javax.swing.JFrame {
 
         jLabel15.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel15.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel15.setText("Pauli Yudha Gultom");
+        jLabel15.setText("Pauli Yudha G (VIEW)");
         jLabel15.setPreferredSize(new java.awt.Dimension(200, 19));
         jPanel6.add(jLabel15);
 
@@ -211,7 +211,7 @@ public class AboutView extends javax.swing.JFrame {
 
         jLabel18.setFont(new java.awt.Font("Arial", 1, 16)); // NOI18N
         jLabel18.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-        jLabel18.setText("Sando M. L. G");
+        jLabel18.setText("Sando M. L. G (DB)");
         jLabel18.setPreferredSize(new java.awt.Dimension(200, 19));
         jPanel7.add(jLabel18);
 

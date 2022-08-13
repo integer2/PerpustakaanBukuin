@@ -115,7 +115,7 @@
                   <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="Risspan Panji P"/>
+                <Property name="text" type="java.lang.String" value="Rissopan P. P. (UI + VIEW)"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[200, 19]"/>
                 </Property>
@@ -202,7 +202,7 @@
                   <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="Ichsan Nulmuhlis"/>
+                <Property name="text" type="java.lang.String" value="Ichsan N. (FINISHING)"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[200, 19]"/>
                 </Property>
@@ -248,7 +248,7 @@
                   <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="M Rio Erlangga"/>
+                <Property name="text" type="java.lang.String" value="M Rio Erlangga (Video)"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[200, 19]"/>
                 </Property>
@@ -294,7 +294,7 @@
                   <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="Ilham Akbar Mubarak"/>
+                <Property name="text" type="java.lang.String" value="Ilham Akbar M"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[200, 19]"/>
                 </Property>
@@ -340,7 +340,7 @@
                   <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="Pauli Yudha Gultom"/>
+                <Property name="text" type="java.lang.String" value="Pauli Yudha G (VIEW)"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[200, 19]"/>
                 </Property>
@@ -386,7 +386,7 @@
                   <Font name="Arial" size="16" style="1"/>
                 </Property>
                 <Property name="horizontalAlignment" type="int" value="0"/>
-                <Property name="text" type="java.lang.String" value="Sando M. L. G"/>
+                <Property name="text" type="java.lang.String" value="Sando M. L. G (DB)"/>
                 <Property name="preferredSize" type="java.awt.Dimension" editor="org.netbeans.beaninfo.editors.DimensionEditor">
                   <Dimension value="[200, 19]"/>
                 </Property>
