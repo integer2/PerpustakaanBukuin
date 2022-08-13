@@ -7,24 +7,37 @@ package perpustakaanbukuin.apps.view;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.sql.SQLException;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
+import perpustakaanbukuin.apps.database.BukuinDB;
+import perpustakaanbukuin.apps.exception.PeminjamanException;
+import perpustakaanbukuin.apps.model.TableDetailPeminjamanModel;
+import perpustakaanbukuin.apps.service.PeminjamanDao;
 
 /**
  *
  * @author Pauli Yudha Gultom
  */
 public class AdminPeminjamanView extends javax.swing.JFrame {
-
+    TableDetailPeminjamanModel tableDetailPeminjamanModel;
     /**
      * Creates new form AdminDashboardView
      */
-    public AdminPeminjamanView() {
+    public AdminPeminjamanView() throws SQLException, PeminjamanException {
+        tableDetailPeminjamanModel = new TableDetailPeminjamanModel();
         initComponents();
+        this.tablePeminjaman.setModel(tableDetailPeminjamanModel);
+        loadDatabase();
     }
 
     public JPanel getMainPanel() {
         return mainPanel;
+    }
+    
+    public void loadDatabase() throws SQLException, PeminjamanException {
+        PeminjamanDao dao = BukuinDB.getPeminjamanDao();
+        tableDetailPeminjamanModel.setList(dao.getAllDetailPeminjaman());
     }
 
     /**
@@ -185,13 +198,6 @@ public class AdminPeminjamanView extends javax.swing.JFrame {
         //</editor-fold>
         //</editor-fold>
         //</editor-fold>
-
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new AdminPeminjamanView().setVisible(true);
-            }
-        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables

@@ -11,10 +11,12 @@ import java.sql.SQLException;
 import perpustakaanbukuin.apps.impl.BukuDaoImpl;
 import perpustakaanbukuin.apps.impl.DataCounterDaoImpl;
 import perpustakaanbukuin.apps.impl.KategoriBukuDaoImpl;
+import perpustakaanbukuin.apps.impl.PeminjamanDaoImpl;
 import perpustakaanbukuin.apps.impl.UserDaoImpl;
 import perpustakaanbukuin.apps.service.BukuDao;
 import perpustakaanbukuin.apps.service.DataCounterDao;
 import perpustakaanbukuin.apps.service.KategoriBukuDao;
+import perpustakaanbukuin.apps.service.PeminjamanDao;
 import perpustakaanbukuin.apps.service.UserDao;
 
 /**
@@ -28,6 +30,7 @@ public class BukuinDB {
     private static DataCounterDao dataCounterDao;
     private static BukuDao bukuDao;
     private static KategoriBukuDao kategoriBukuDao;
+    private static PeminjamanDao peminjamanDao;
 
     public static Connection getConnection() throws SQLException {
 
@@ -70,5 +73,12 @@ public class BukuinDB {
             kategoriBukuDao = new KategoriBukuDaoImpl(getConnection());
         }
         return kategoriBukuDao;
+    }
+
+    public static PeminjamanDao getPeminjamanDao() throws SQLException {
+        if (peminjamanDao == null) {
+            peminjamanDao = new PeminjamanDaoImpl(getConnection());
+        }
+        return peminjamanDao;
     }
 }

@@ -30,17 +30,19 @@ public class TablePenggunaModel extends AbstractTableModel {
 
     @Override
     public int getColumnCount() {
-        return 3;
+        return 4;
     }
 
     @Override
     public Object getValueAt(int i, int i1) {
         switch (i1) {
             case 0:
-                return list.get(i).getNama();
+                return list.get(i).getUid();
             case 1:
-                return list.get(i).getEmail();
+                return list.get(i).getNama();
             case 2:
+                return list.get(i).getEmail();
+            case 3:
                 return list.get(i).getTanggal_dibuat();
             default:
                 return null;
@@ -51,10 +53,12 @@ public class TablePenggunaModel extends AbstractTableModel {
     public String getColumnName(int i) {
         switch (i) {
             case 0:
-                return "Nama";
+                return "User ID";
             case 1:
-                return "Email";
+                return "Nama";
             case 2:
+                return "Email";
+            case 3:
                 return "Tanggal Dibuat";
             default:
                 return null;

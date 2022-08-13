@@ -7,11 +7,16 @@ package perpustakaanbukuin.apps.view;
 
 import java.awt.Color;
 import java.awt.Font;
+import java.sql.SQLException;
 import javax.swing.JLabel;
 import javax.swing.JPanel;
 import javax.swing.border.Border;
 import perpustakaanbukuin.apps.controller.AdminDashboardController;
+import perpustakaanbukuin.apps.database.BukuinDB;
+import perpustakaanbukuin.apps.exception.PeminjamanException;
 import perpustakaanbukuin.apps.model.DataCounterModel;
+import perpustakaanbukuin.apps.model.TableDashboardModel;
+import perpustakaanbukuin.apps.service.PeminjamanDao;
 
 /**
  *
@@ -22,21 +27,29 @@ public class AdminDashboardView extends javax.swing.JFrame {
     AdminDashboardController adminDashboardController;
     DataCounterModel dataCounterModel;
 
+    TableDashboardModel tableDashboardModel;
+
     /**
      * Creates new form AdminDashboardView
      */
-    public AdminDashboardView() {
+    public AdminDashboardView() throws SQLException, PeminjamanException {
         adminDashboardController = new AdminDashboardController();
         dataCounterModel = new DataCounterModel();
         adminDashboardController.setDataCounterModal(dataCounterModel);
+
+        tableDashboardModel = new TableDashboardModel();
+
         initComponents();
-        
+
+        this.tableDashboard.setModel(tableDashboardModel);
+        loadDatabase();
+
         try {
             adminDashboardController.setCounter(this);
         } catch (Exception e) {
             System.out.println(e.getMessage());
         }
-        
+
     }
 
     public JPanel getMainPanel() {
@@ -53,6 +66,11 @@ public class AdminDashboardView extends javax.swing.JFrame {
 
     public JLabel getTxtTotalPengguna() {
         return txtTotalPengguna;
+    }
+
+    public void loadDatabase() throws SQLException, PeminjamanException {
+        PeminjamanDao dao = BukuinDB.getPeminjamanDao();
+        tableDashboardModel.setList(dao.getAllDataPeminjaman());
     }
 
     /**
@@ -259,12 +277,6 @@ public class AdminDashboardView extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(new Runnable() {
-            public void run() {
-                new AdminDashboardView().setVisible(true);
-            }
-        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
