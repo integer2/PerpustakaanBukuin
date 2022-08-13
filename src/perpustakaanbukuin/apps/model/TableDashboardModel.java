@@ -68,4 +68,8 @@ public class TableDashboardModel extends AbstractTableModel {
         }
     }
 
+    public Peminjaman get(int i) {
+        return list.get(i);
+    }
+
 }

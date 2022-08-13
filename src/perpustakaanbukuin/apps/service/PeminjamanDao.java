@@ -22,4 +22,8 @@ public interface PeminjamanDao {
     public List<DetailPeminjaman> getAllDetailPeminjaman() throws PeminjamanException;
 
     public void pinjamBuku(List<Buku> buku, Integer uid) throws PeminjamanException;
+    
+    public void kembalikanBuku(Integer noPeminjaman) throws PeminjamanException;
+    
+    public List<Peminjaman> getAllPeminjamanUser(Integer uid) throws PeminjamanException;
 }

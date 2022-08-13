@@ -30,9 +30,13 @@ public class PeminjamanDaoImpl implements PeminjamanDao {
 
     private final String getAllDataPeminjaman = "SELECT * FROM peminjaman";
     private final String getAllDetailPeminjaman = "SELECT * FROM view_detail_peminjaman";
+    private final String getAllPeminjamanUser = "SELECT * FROM peminjaman WHERE uid = ? ";
 
     private final String insertPeminjaman = "INSERT INTO peminjaman (uid, status, tanggal_berakhir) VALUES (?, ?, ?)";
     private final String insertDetailPeminjaman = "INSERT INTO detail_peminjaman (kode_buku, no_peminjaman) VALUES (?, ?)";
+    private final String kembalikanPinjaman = "UPDATE peminjaman SET status='Dikembalikan' WHERE id=?";
+
+    private final String getCounterPinjamanUser = "SELECT COUNT(*) FROM sedang_dipinjam WHERE uid = ?";
 
     public PeminjamanDaoImpl(Connection connection) {
         this.connection = connection;
@@ -103,9 +107,20 @@ public class PeminjamanDaoImpl implements PeminjamanDao {
     public void pinjamBuku(List<Buku> buku, Integer uid) throws PeminjamanException {
         PreparedStatement statement1 = null;
         PreparedStatement statement2 = null;
+        PreparedStatement counterStmt = null;
         Date date = new Date();
         try {
             connection.setAutoCommit(false);
+            counterStmt = connection.prepareStatement(getCounterPinjamanUser);
+            counterStmt.setInt(1, uid);
+            ResultSet counterResultSet = counterStmt.executeQuery();
+            if (counterResultSet.next()) {
+                if (counterResultSet.getInt(1) < 3) {
+                } else {
+                    throw new PeminjamanException("Anda Sudah Meminjam Sebanyak 3 Buku");
+                }
+            }
+
             statement1 = connection.prepareStatement(insertPeminjaman, Statement.RETURN_GENERATED_KEYS);
             statement1.setInt(1, uid);
             statement1.setString(2, "Dipinjam");
@@ -124,11 +139,11 @@ public class PeminjamanDaoImpl implements PeminjamanDao {
 
             for (int i = 0; i < buku.size(); i++) {
                 statement2 = connection.prepareStatement(insertDetailPeminjaman);
-                statement2.setLong(1, noPeminjaman);
-                statement2.setInt(2, buku.get(i).getId());
+                statement2.setInt(1, buku.get(i).getId());
+                statement2.setLong(2, noPeminjaman);
                 statement2.executeUpdate();
             }
-            
+
             connection.commit();
         } catch (SQLException e) {
             try {
@@ -153,6 +168,59 @@ public class PeminjamanDaoImpl implements PeminjamanDao {
             if (statement2 != null) {
                 try {
                     statement2.close();
+                } catch (SQLException e) {
+                    throw new PeminjamanException(e.getMessage());
+                }
+            }
+        }
+    }
+
+    @Override
+    public List<Peminjaman> getAllPeminjamanUser(Integer uid) throws PeminjamanException {
+        PreparedStatement statement = null;
+        try {
+            statement = connection.prepareStatement(getAllPeminjamanUser);
+            statement.setInt(1, uid);
+            ResultSet result = statement.executeQuery();
+            List<Peminjaman> list = new ArrayList<>();
+            while (result.next()) {
+                Peminjaman peminjaman = new Peminjaman();
+                peminjaman.setNo_peminjaman(result.getInt("id"));
+                peminjaman.setUid(result.getInt("uid"));
+                peminjaman.setTanggal_berakhir(result.getString("tanggal_berakhir"));
+                peminjaman.setTanggal_peminjaman(result.getString("tanggal_peminjaman"));
+                peminjaman.setStatus(result.getString("status"));
+                list.add(peminjaman);
+            }
+            return list;
+        } catch (SQLException e) {
+            throw new PeminjamanException(e.getMessage());
+        } finally {
+            if (statement != null) {
+                try {
+                    statement.close();
+                } catch (SQLException e) {
+                    throw new PeminjamanException(e.getMessage());
+                }
+            }
+        }
+    }
+
+    @Override
+    public void kembalikanBuku(Integer noPeminjaman) throws PeminjamanException {
+        PreparedStatement statement = null;
+        try {
+            connection.setAutoCommit(false);
+            statement = connection.prepareStatement(kembalikanPinjaman);
+            statement.setInt(1, noPeminjaman);
+            statement.executeUpdate();
+            connection.commit();
+        } catch (SQLException e) {
+            throw new PeminjamanException(e.getMessage());
+        } finally {
+            if (statement != null) {
+                try {
+                    statement.close();
                 } catch (SQLException e) {
                     throw new PeminjamanException(e.getMessage());
                 }

@@ -32,7 +32,7 @@ public class CustomerMainView extends javax.swing.JFrame {
 
         controller = new MenuCustomerController();
         katalogBukuView = new CustomerKatalogBukuView(authController);
-        pustakaSayaView = new CustomerPustakaSayaView();
+        pustakaSayaView = new CustomerPustakaSayaView(authController);
         akunView = new AkunView();
         aboutView = new AboutView();
 
